@@ -1,2411 +1,552 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>অফিস ডিউটি ও হাজিরা ব্যবস্থাপনা</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Hind Siliguri -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <style>
-        body {
-            font-family: 'Hind Siliguri', sans-serif;
-            background-color: #f1f5f9;
-        }
-        .tab-active {
-            background-color: #0f766e;
-            color: #ffffff;
-            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
-        }
-        .custom-scrollbar::-webkit-scrollbar {
-            height: 6px;
-            width: 6px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background: #f1f5f9;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 9999px;
-        }
-        .audit-alert-row {
-            background-color: #fee2e2 !important;
-            color: #991b1b !important;
-            font-weight: 600;
-        }
-        @media print {
-            header, nav, .no-print, #login-modal, #duty-modal, #edit-personnel-modal, #confirm-modal, #disconnected-overlay, #toast {
-                display: none !important;
-            }
-            body {
-                background: #fff !important;
-            }
-            main {
-                max-width: 100% !important;
-                padding: 0 !important;
-                margin: 0 !important;
-            }
-            .tab-content:not(.hidden) {
-                display: block !important;
-            }
-            table {
-                font-size: 11px !important;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>অফিস ডিউটি ও হাজিরা ব্যবস্থাপনা</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
 </head>
-<body class="text-slate-800 min-h-screen flex flex-col">
-
-    <!-- Top Header / Navbar -->
-    <header class="bg-gradient-to-r from-teal-800 via-teal-700 to-emerald-700 text-white shadow-lg sticky top-0 z-40">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-3 cursor-pointer" id="brand-home-btn">
-                    <div class="bg-white/15 p-2.5 rounded-xl backdrop-blur-sm border border-white/20">
-                        <i data-lucide="shield-check" class="w-6 h-6 text-white"></i>
-                    </div>
-                    <div>
-                        <h1 class="text-lg sm:text-xl font-bold leading-tight">অফিস ডিউটি ও হাজিরা ব্যবস্থাপনা</h1>
-                        <p class="text-xs text-teal-100">স্বয়ংক্রিয় ডিউটি বন্টন, হাজিরা ও রোল-ভিত্তিক ডাটাবেইজ</p>
-                    </div>
-                </div>
-
-                <div class="flex items-center gap-2 sm:gap-3">
-                    <div class="hidden sm:flex items-center gap-1.5 bg-white/15 px-3 py-1.5 rounded-xl border border-white/20 text-xs font-medium">
-                        <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
-                        <span id="header-today-date">--</span>
-                    </div>
-
-                    <!-- Auth Status -->
-                    <div id="auth-user-badge" class="hidden items-center gap-2 bg-white/15 px-3 py-1.5 rounded-xl border border-white/20 text-xs">
-                        <i data-lucide="user-check" class="w-4 h-4 text-emerald-200"></i>
-                        <div>
-                            <div id="auth-user-name" class="font-bold leading-none">--</div>
-                            <div id="auth-user-role" class="text-[10px] text-teal-100 leading-tight uppercase">--</div>
-                        </div>
-                    </div>
-
-                    <!-- Session Timer Badge -->
-                    <div class="flex items-center gap-1.5 bg-white/15 px-2.5 py-1.5 rounded-xl border border-white/20 text-[11px] font-bold">
-                        <i data-lucide="timer" class="w-3.5 h-3.5 text-amber-200"></i>
-                        <span id="session-timer-display">120s</span>
-                    </div>
-
-                    <button id="login-open-btn" class="bg-white text-teal-800 hover:bg-teal-50 font-bold text-xs sm:text-sm px-4 py-2 rounded-xl shadow transition flex items-center gap-1.5">
-                        <i data-lucide="log-in" class="w-4 h-4"></i>
-                        লগইন
-                    </button>
-
-                    <button id="logout-btn" class="hidden bg-rose-500 hover:bg-rose-600 text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow transition flex items-center gap-1.5">
-                        <i data-lucide="log-out" class="w-4 h-4"></i>
-                        লগআউট
-                    </button>
-                </div>
-            </div>
+<body class="bg-slate-100 text-slate-900 min-h-screen">
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-slate-900 text-white shadow">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <i data-lucide="shield-check" class="w-6 h-6 text-emerald-400"></i>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold leading-tight">অফিস ডিউটি ও হাজিরা ব্যবস্থাপনা</h1>
+          <p id="session-status" class="text-xs text-slate-300">অবস্থা: অতিথি (Guest)</p>
         </div>
-    </header>
+      </div>
 
-    <!-- Main Container -->
-    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 flex-1">
-
-        <!-- Role-Based Navigation Tabs -->
-        <nav id="main-nav" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-1.5 mb-5 flex flex-wrap gap-1.5 hidden">
-            <button data-tab="distribution" class="tab-btn admin-only hidden flex-1 min-w-[130px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all flex items-center justify-center gap-1.5">
-                <i data-lucide="list-ordered" class="w-4 h-4"></i>
-                ডিউটি বন্টন লিস্ট
-            </button>
-            <button data-tab="attendance" class="tab-btn admin-only hidden flex-1 min-w-[130px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all flex items-center justify-center gap-1.5">
-                <i data-lucide="clipboard-check" class="w-4 h-4"></i>
-                হাজির ডাটা বেইজ
-            </button>
-            <button data-tab="dutydb" class="tab-btn admin-only hidden flex-1 min-w-[130px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all flex items-center justify-center gap-1.5">
-                <i data-lucide="database" class="w-4 h-4"></i>
-                ডিউটি ডাটা বেইজ
-            </button>
-            <button data-tab="personnel" class="tab-btn admin-only hidden flex-1 min-w-[130px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all flex items-center justify-center gap-1.5">
-                <i data-lucide="users" class="w-4 h-4"></i>
-                জনবল ম্যানেজ
-            </button>
-            <button data-tab="statement" class="tab-btn admin-only hidden flex-1 min-w-[130px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all flex items-center justify-center gap-1.5">
-                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
-                মাসিক স্টেটমেন্ট
-            </button>
-            <button data-tab="devlogs" class="tab-btn dev-only hidden flex-1 min-w-[130px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all flex items-center justify-center gap-1.5">
-                <i data-lucide="activity" class="w-4 h-4"></i>
-                লগস ও লাইভ
-            </button>
-            <button data-tab="recyclebin" class="tab-btn dev-only hidden flex-1 min-w-[130px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all flex items-center justify-center gap-1.5">
-                <i data-lucide="trash-2" class="w-4 h-4"></i>
-                রিসাইকেল বিন
-            </button>
-            <button data-tab="userpanel" class="tab-btn user-only hidden flex-1 min-w-[160px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all flex items-center justify-center gap-1.5">
-                <i data-lucide="user-circle" class="w-4 h-4"></i>
-                আমার তথ্য ও মাসিক ডিউটি
-            </button>
-        </nav>
-
-        <!-- ==================== TAB 1: HOME ==================== -->
-        <section id="tab-home" class="tab-content space-y-5">
-            <div class="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden">
-                <div class="bg-gradient-to-r from-teal-700 to-emerald-600 text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div>
-                        <span id="home-day-badge" class="inline-block bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full mb-2">আজকের ডিউটি</span>
-                        <h2 id="home-duty-title" class="text-2xl sm:text-3xl font-bold">অফিস ডিউটির তথ্য</h2>
-                        <p id="home-duty-date" class="text-teal-100 text-sm sm:text-base mt-1 font-medium">--</p>
-                    </div>
-                </div>
-
-                <div id="home-duty-container" class="p-6 sm:p-8 min-h-[300px] flex items-center justify-center"></div>
-
-                <div class="bg-slate-50 border-t border-slate-200 px-2 sm:px-6 py-3 sm:py-4 flex items-center justify-between gap-1.5 sm:gap-3">
-                    <div class="flex flex-1 justify-start">
-                        <button id="home-prev-btn" class="w-full sm:w-auto px-1.5 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-bold text-[10px] sm:text-sm leading-tight shadow-sm transition flex items-center justify-center gap-0.5 sm:gap-1.5 text-center">
-                            <i data-lucide="chevron-left" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0"></i>
-                            <span>গতকালের অফিস ডিউটি</span>
-                        </button>
-                    </div>
-                    <div class="flex flex-1 justify-center">
-                        <button id="home-today-btn" class="w-full sm:w-auto px-1.5 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-[10px] sm:text-sm leading-tight shadow-sm transition text-center">
-                            আজকের অফিস ডিউটি
-                        </button>
-                    </div>
-                    <div class="flex flex-1 justify-end">
-                        <button id="home-next-btn" class="w-full sm:w-auto px-1.5 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-bold text-[10px] sm:text-sm leading-tight shadow-sm transition flex items-center justify-center gap-0.5 sm:gap-1.5 text-center">
-                            <span>আগামীকালের অফিস ডিউটি</span>
-                            <i data-lucide="chevron-right" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== TAB 2: DUTY DISTRIBUTION ==================== -->
-        <section id="tab-distribution" class="tab-content hidden space-y-5">
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                    <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-                        <i data-lucide="list-ordered" class="w-5 h-5 text-teal-600"></i>
-                        ডিউটি বন্টন লিস্ট
-                    </h2>
-                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-                        যিনি আগে ডিউটি করেছেন তার নাম সবার উপরে এবং সর্বশেষ ডিউটি করা ব্যক্তির নাম নিচে থাকবে।
-                    </p>
-                </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <div class="flex items-center gap-2 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
-                        <label for="dist-ref-date" class="text-xs font-semibold text-slate-600 whitespace-nowrap">হাজিরা যাচাই তারিখ:</label>
-                        <input type="date" id="dist-ref-date" class="text-xs sm:text-sm font-medium bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-teal-500">
-                    </div>
-                    <button type="button" onclick="window.print()" class="no-print bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold px-3 py-2 rounded-xl flex items-center gap-1.5">
-                        <i data-lucide="printer" class="w-3.5 h-3.5"></i> প্রিন্ট
-                    </button>
-                    <button type="button" onclick="exportTableToCSV('distribution-table', 'duty_distribution.csv')" class="no-print bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-2 rounded-xl flex items-center gap-1.5">
-                        <i data-lucide="download" class="w-3.5 h-3.5"></i> CSV
-                    </button>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                <div class="overflow-x-auto custom-scrollbar">
-                    <table id="distribution-table" class="w-full text-left border-collapse min-w-[950px]">
-                        <thead>
-                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 text-xs sm:text-sm font-semibold">
-                                <th class="py-3.5 px-4 text-center w-14">ক্রম</th>
-                                <th class="py-3.5 px-4">ব্রাশ নাম্বার</th>
-                                <th class="py-3.5 px-4">বিপি</th>
-                                <th class="py-3.5 px-4">নাম</th>
-                                <th class="py-3.5 px-4">পদবি</th>
-                                <th class="py-3.5 px-4">শাখা</th>
-                                <th class="py-3.5 px-4">মোবাইল নম্বর</th>
-                                <th class="py-3.5 px-4">সর্বশেষ ডিউটি তারিখ</th>
-                                <th class="py-3.5 px-4">হাজিরা অবস্থা</th>
-                                <th class="py-3.5 px-4 text-right no-print">অ্যাকশন</th>
-                            </tr>
-                        </thead>
-                        <tbody id="distribution-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== TAB 3: ATTENDANCE DATABASE ==================== -->
-        <section id="tab-attendance" class="tab-content hidden space-y-5">
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 no-print">
-                <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2 mb-4">
-                    <i data-lucide="user-minus" class="w-5 h-5 text-rose-600"></i>
-                    অনুপস্থিতির তথ্য এন্ট্রি ফর্ম
-                </h2>
-                <form id="absence-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">ব্রাশ নাম্বার <span class="text-rose-500">*</span></label>
-                        <input type="text" id="abs-brush" list="brush-datalist" placeholder="ব্রাশ নং লিখুন" required
-                            class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white">
-                        <datalist id="brush-datalist"></datalist>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">নাম (অটো)</label>
-                        <input type="text" id="abs-name" readonly placeholder="ব্রাশ নং লিখলে আসবে"
-                            class="w-full px-3.5 py-2.5 text-sm border border-slate-200 bg-slate-100 text-slate-700 rounded-xl">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">পদবি (অটো)</label>
-                        <input type="text" id="abs-rank" readonly placeholder="ব্রাশ নং লিখলে আসবে"
-                            class="w-full px-3.5 py-2.5 text-sm border border-slate-200 bg-slate-100 text-slate-700 rounded-xl">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">শুরু তারিখ <span class="text-rose-500">*</span></label>
-                        <input type="date" id="abs-start-date" required
-                            class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">শেষ তারিখ <span class="text-rose-500">*</span></label>
-                        <input type="date" id="abs-end-date" required
-                            class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">কারণ <span class="text-rose-500">*</span></label>
-                        <select id="abs-reason" required
-                            class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white">
-                            <option value="ডিউটি">ডিউটি</option>
-                            <option value="ছুটি">ছুটি</option>
-                            <option value="ডাক">ডাক</option>
-                            <option value="অন্যান্য">অন্যান্য</option>
-                        </select>
-                    </div>
-                    <div id="abs-other-wrapper" class="hidden sm:col-span-2 lg:col-span-4">
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">অন্যান্য কারণ লিখুন <span class="text-rose-500">*</span></label>
-                        <input type="text" id="abs-other-reason" placeholder="বিস্তারিত কারণ টাইপ করুন..."
-                            class="w-full px-3.5 py-2.5 text-sm border border-teal-400 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500 bg-teal-50/30">
-                    </div>
-                    <div class="sm:col-span-2 lg:col-span-6 flex justify-end">
-                        <button type="submit" class="bg-teal-700 hover:bg-teal-800 text-white font-semibold px-6 py-2.5 rounded-xl text-sm shadow-sm transition-all flex items-center gap-2">
-                            <i data-lucide="save" class="w-4 h-4"></i>
-                            সেইভ করুন
-                        </button>
-                    </div>
-                </form>
-            </div>
-
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div class="flex items-center gap-3 flex-wrap">
-                        <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
-                            <i data-lucide="clipboard-list" class="w-5 h-5 text-teal-600"></i>
-                            হাজিরা ডাটা বেইজ
-                        </h3>
-                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">হাজির: <span id="att-present-count">0</span></span>
-                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-rose-100 text-rose-700">অনুপস্থিত: <span id="att-absent-count">0</span></span>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <div class="flex items-center gap-2 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200">
-                            <label for="att-view-date" class="text-xs font-semibold text-slate-600">তারিখ দেখুন:</label>
-                            <input type="date" id="att-view-date" class="text-xs sm:text-sm font-medium bg-white border border-slate-300 rounded-lg px-2.5 py-1">
-                        </div>
-                        <button type="button" onclick="window.print()" class="no-print bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold px-3 py-2 rounded-xl flex items-center gap-1.5">
-                            <i data-lucide="printer" class="w-3.5 h-3.5"></i> প্রিন্ট
-                        </button>
-                        <button type="button" onclick="exportTableToCSV('attendance-table', 'attendance_list.csv')" class="no-print bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-2 rounded-xl flex items-center gap-1.5">
-                            <i data-lucide="download" class="w-3.5 h-3.5"></i> CSV
-                        </button>
-                    </div>
-                </div>
-                <div class="overflow-x-auto custom-scrollbar">
-                    <table id="attendance-table" class="w-full text-left border-collapse min-w-[900px]">
-                        <thead>
-                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 text-xs sm:text-sm font-semibold">
-                                <th class="py-3 px-4 w-14 text-center">ক্রম</th>
-                                <th class="py-3 px-4">ব্রাশ নাম্বার</th>
-                                <th class="py-3 px-4">বিপি</th>
-                                <th class="py-3 px-4">নাম</th>
-                                <th class="py-3 px-4">পদবি</th>
-                                <th class="py-3 px-4">শাখা</th>
-                                <th class="py-3 px-4">মোবাইল নম্বর</th>
-                                <th class="py-3 px-4">অবস্থা / কারণ</th>
-                                <th class="py-3 px-4">অনুপস্থিতির মেয়াদ</th>
-                            </tr>
-                        </thead>
-                        <tbody id="attendance-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
-                    </table>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                <div class="p-4 sm:p-5 border-b border-slate-200">
-                    <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
-                        <i data-lucide="history" class="w-5 h-5 text-amber-600"></i>
-                        সংরক্ষিত অনুপস্থিতির রেকর্ডসমূহ
-                    </h3>
-                </div>
-                <div class="overflow-x-auto custom-scrollbar">
-                    <table class="w-full text-left border-collapse min-w-[950px]">
-                        <thead>
-                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 text-xs sm:text-sm font-semibold">
-                                <th class="py-3 px-4 w-14 text-center">ক্রম</th>
-                                <th class="py-3 px-4">ব্রাশ নং</th>
-                                <th class="py-3 px-4">বিপি</th>
-                                <th class="py-3 px-4">নাম</th>
-                                <th class="py-3 px-4">পদবি</th>
-                                <th class="py-3 px-4">শাখা</th>
-                                <th class="py-3 px-4">মোবাইল নম্বর</th>
-                                <th class="py-3 px-4">শুরু তারিখ</th>
-                                <th class="py-3 px-4">শেষ তারিখ</th>
-                                <th class="py-3 px-4">কারণ</th>
-                                <th class="py-3 px-4 text-right no-print">মুছুন</th>
-                            </tr>
-                        </thead>
-                        <tbody id="absence-records-body" class="divide-y divide-slate-100 text-sm"></tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== TAB 4: DUTY DATABASE ==================== -->
-        <section id="tab-dutydb" class="tab-content hidden space-y-5">
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                    <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-                        <i data-lucide="database" class="w-5 h-5 text-teal-600"></i>
-                        ডিউটি ডাটা বেইজ
-                    </h2>
-                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-                        অতীতের তারিখের ডিউটি স্বয়ংক্রিয়ভাবে লকড থাকবে।
-                    </p>
-                </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <input type="text" id="duty-search" placeholder="নাম, ব্রাশ, বিপি বা শাখা খুঁজুন..."
-                        class="w-full sm:w-64 px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500">
-                    <button type="button" onclick="window.print()" class="no-print bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold px-3 py-2 rounded-xl flex items-center gap-1.5">
-                        <i data-lucide="printer" class="w-3.5 h-3.5"></i> প্রিন্ট
-                    </button>
-                    <button type="button" onclick="exportTableToCSV('dutydb-table', 'duty_database.csv')" class="no-print bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-2 rounded-xl flex items-center gap-1.5">
-                        <i data-lucide="download" class="w-3.5 h-3.5"></i> CSV
-                    </button>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                <div class="overflow-x-auto custom-scrollbar">
-                    <table id="dutydb-table" class="w-full text-left border-collapse min-w-[900px]">
-                        <thead>
-                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 text-xs sm:text-sm font-semibold">
-                                <th class="py-3.5 px-4 w-14 text-center">ক্রম</th>
-                                <th class="py-3.5 px-4">তারিখ</th>
-                                <th class="py-3.5 px-4">ব্রাশ নাম্বার</th>
-                                <th class="py-3.5 px-4">বিপি</th>
-                                <th class="py-3.5 px-4">নাম</th>
-                                <th class="py-3.5 px-4">পদবি</th>
-                                <th class="py-3.5 px-4">শাখা</th>
-                                <th class="py-3.5 px-4">মোবাইল নম্বর</th>
-                                <th class="py-3.5 px-4 text-right no-print">অ্যাকশন</th>
-                            </tr>
-                        </thead>
-                        <tbody id="dutydb-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== TAB 5: PERSONNEL MANAGEMENT ==================== -->
-        <section id="tab-personnel" class="tab-content hidden space-y-5">
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 no-print">
-                <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2 mb-4">
-                    <i data-lucide="user-plus" class="w-5 h-5 text-teal-600"></i>
-                    নতুন জনবল যুক্ত করুন (রোল: User)
-                </h2>
-                <form id="personnel-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">ব্রাশ নাম্বার <span id="pers-brush-req" class="text-rose-500">*</span></label>
-                        <input type="text" id="pers-brush" placeholder="ব্রাশ নং" required
-                            class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">বিপি নম্বর <span class="text-rose-500">*</span></label>
-                        <input type="text" id="pers-bp" placeholder="BP নম্বর" required
-                            class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">নাম <span class="text-rose-500">*</span></label>
-                        <input type="text" id="pers-name" placeholder="পূর্ণ নাম" required
-                            class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">পদবি <span class="text-rose-500">*</span></label>
-                        <select id="pers-rank" required
-                            class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white">
-                            <option value="কনস্টেবল">কনস্টেবল</option>
-                            <option value="নায়েক">নায়েক</option>
-                            <option value="এএসআই (সশস্ত্র)">এএসআই (সশস্ত্র)</option>
-                            <option value="এটিএসআই">এটিএসআই</option>
-                            <option value="এসআই (সশস্ত্র)">এসআই (সশস্ত্র)</option>
-                            <option value="এএসআই (নিরস্ত্র)">এএসআই (নিরস্ত্র)</option>
-                            <option value="এসআই (নিরস্ত্র)">এসআই (নিরস্ত্র)</option>
-                            <option value="ইন্সপেক্টর (নিরস্ত্র)">ইন্সপেক্টর (নিরস্ত্র)</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">শাখা <span class="text-rose-500">*</span></label>
-                        <select id="pers-branch" required
-                            class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white">
-                            <option value="আরও-১ শাখা">আরও-১ শাখা</option>
-                            <option value="সার্ভিস শাখা">সার্ভিস শাখা</option>
-                            <option value="মাষ্টার রোল শাখা">মাষ্টার রোল শাখা</option>
-                            <option value="প্রসিডিং শাখা">প্রসিডিং শাখা</option>
-                            <option value="ছুটি ও পেনশন শাখা">ছুটি ও পেনশন শাখা</option>
-                            <option value="সমন শাখা">সমন শাখা</option>
-                            <option value="ডিও শাখা">ডিও শাখা</option>
-                            <option value="পনপ শাখা">পনপ শাখা</option>
-                            <option value="এসিআর শাখা">এসিআর শাখা</option>
-                            <option value="পিআইএমএস শাখা">পিআইএমএস শাখা</option>
-                            <option value="ডেসপাস শাখা">ডেসপাস শাখা</option>
-                            <option value="ডাক বাহক">ডাক বাহক</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">মোবাইল নম্বর <span class="text-rose-500">*</span></label>
-                        <input type="text" id="pers-mobile" placeholder="01XXXXXXXXX" required
-                            class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">ই-মেইল <span class="text-rose-500">*</span></label>
-                        <input type="email" id="pers-email" placeholder="example@mail.com" required
-                            class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">যোগদানের তারিখ <span class="text-rose-500">*</span></label>
-                        <input type="date" id="pers-joining-date" required
-                            class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">পাসওয়ার্ড <span class="text-rose-500">*</span></label>
-                        <input type="password" id="pers-password" placeholder="পাসওয়ার্ড নির্ধারণ করুন" required
-                            class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500">
-                    </div>
-                    <div>
-                        <button type="submit" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-semibold py-2.5 px-4 rounded-xl text-sm shadow-sm transition flex items-center justify-center gap-1.5">
-                            <i data-lucide="plus" class="w-4 h-4"></i>
-                            যুক্ত করুন
-                        </button>
-                    </div>
-                </form>
-            </div>
-
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
-                    <h3 class="text-base font-bold text-slate-800">জনবল তালিকা (মোট: <span id="pers-count">0</span> জন)</h3>
-                    <div class="flex items-center gap-2 no-print">
-                        <button type="button" onclick="window.print()" class="bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5">
-                            <i data-lucide="printer" class="w-3.5 h-3.5"></i> প্রিন্ট
-                        </button>
-                        <button type="button" onclick="exportTableToCSV('personnel-table', 'personnel_list.csv')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5">
-                            <i data-lucide="download" class="w-3.5 h-3.5"></i> CSV
-                        </button>
-                    </div>
-                </div>
-                <div class="overflow-x-auto custom-scrollbar">
-                    <table id="personnel-table" class="w-full text-left border-collapse min-w-[1000px]">
-                        <thead>
-                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 text-xs sm:text-sm font-semibold">
-                                <th class="py-3 px-4 w-14 text-center">ক্রম</th>
-                                <th class="py-3 px-4">ব্রাশ নাম্বার</th>
-                                <th class="py-3 px-4">বিপি</th>
-                                <th class="py-3 px-4">নাম</th>
-                                <th class="py-3 px-4">পদবি</th>
-                                <th class="py-3 px-4">শাখা</th>
-                                <th class="py-3 px-4">মোবাইল নম্বর</th>
-                                <th class="py-3 px-4">ই-মেইল</th>
-                                <th class="py-3 px-4">যোগদানের তারিখ</th>
-                                <th class="py-3 px-4">অডিট তথ্য</th>
-                                <th class="py-3 px-4 text-right no-print">অ্যাকশন</th>
-                            </tr>
-                        </thead>
-                        <tbody id="personnel-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== TAB 5A: MONTHLY STATEMENT ==================== -->
-        <section id="tab-statement" class="tab-content hidden space-y-5">
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                    <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-                        <i data-lucide="file-spreadsheet" class="w-5 h-5 text-teal-600"></i>
-                        মাসিক হাজির ও অনুপস্থিতির স্টেটমেন্ট
-                    </h2>
-                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-                        যোগদানের তারিখ থেকে আজকের + ২ দিন পর্যন্ত স্বয়ংক্রিয়ভাবে হাজির (P) এবং অনুপস্থিতির দিনে (A) দেখাবে।
-                    </p>
-                </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <input type="month" id="statement-month-picker" class="text-sm border border-slate-300 rounded-xl px-3 py-1.5 bg-white">
-                    <button type="button" onclick="window.print()" class="no-print bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold px-3 py-2 rounded-xl flex items-center gap-1.5">
-                        <i data-lucide="printer" class="w-3.5 h-3.5"></i> প্রিন্ট
-                    </button>
-                    <button type="button" onclick="exportTableToCSV('statement-table', 'monthly_statement.csv')" class="no-print bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-2 rounded-xl flex items-center gap-1.5">
-                        <i data-lucide="download" class="w-3.5 h-3.5"></i> CSV
-                    </button>
-                </div>
-            </div>
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                <div class="overflow-x-auto custom-scrollbar">
-                    <table id="statement-table" class="w-full text-left border-collapse">
-                        <thead id="statement-table-head"></thead>
-                        <tbody id="statement-table-body" class="divide-y divide-slate-100 text-xs"></tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== TAB 5B: DEVELOPER LOGS & LIVE DASHBOARD ==================== -->
-        <section id="tab-devlogs" class="tab-content hidden space-y-5">
-            <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex items-center gap-4">
-                    <div class="bg-emerald-100 text-emerald-700 p-3 rounded-xl"><i data-lucide="wifi" class="w-6 h-6"></i></div>
-                    <div>
-                        <div class="text-xs text-slate-500 font-semibold">লাইভ কানেক্টেড ডিভাইস</div>
-                        <div id="live-connected-count" class="text-2xl font-bold text-slate-800">০</div>
-                    </div>
-                </div>
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex items-center gap-4">
-                    <div class="bg-indigo-100 text-indigo-700 p-3 rounded-xl"><i data-lucide="users" class="w-6 h-6"></i></div>
-                    <div>
-                        <div class="text-xs text-slate-500 font-semibold">ইউনিক লগইন আইডি</div>
-                        <div id="unique-login-count" class="text-2xl font-bold text-slate-800">০</div>
-                    </div>
-                </div>
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex items-center gap-4">
-                    <div class="bg-teal-100 text-teal-700 p-3 rounded-xl"><i data-lucide="smartphone" class="w-6 h-6"></i></div>
-                    <div>
-                        <div class="text-xs text-slate-500 font-semibold">মোট ডিভাইস লগ</div>
-                        <div id="total-device-logs" class="text-2xl font-bold text-slate-800">০</div>
-                    </div>
-                </div>
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex items-center gap-4">
-                    <div class="bg-amber-100 text-amber-700 p-3 rounded-xl"><i data-lucide="file-clock" class="w-6 h-6"></i></div>
-                    <div>
-                        <div class="text-xs text-slate-500 font-semibold">মোট অ্যাক্টিভিটি লগ</div>
-                        <div id="total-activity-logs" class="text-2xl font-bold text-slate-800">০</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Duty Removal / Move-to-Bottom Requests -->
-            <div class="bg-white rounded-2xl shadow-sm border border-amber-200 overflow-hidden">
-                <div class="p-4 sm:p-5 border-b border-amber-200 bg-amber-50/50 flex items-center justify-between">
-                    <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
-                        <i data-lucide="bell-ring" class="w-5 h-5 text-amber-600"></i>
-                        অফিস ডিউটি বাদ / যুক্ত করার রিকুয়েস্ট (Admin থেকে)
-                    </h3>
-                    <span class="text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">মোট: <span id="pending-req-count">০</span></span>
-                </div>
-                <div class="overflow-x-auto custom-scrollbar">
-                    <table class="w-full text-left border-collapse min-w-[700px]">
-                        <thead>
-                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 text-xs sm:text-sm font-semibold">
-                                <th class="py-3 px-4 w-14 text-center">ক্রম</th>
-                                <th class="py-3 px-4">কনস্টেবল (ব্রাশ নং)</th>
-                                <th class="py-3 px-4">রিকুয়েস্টের ধরন</th>
-                                <th class="py-3 px-4">বিপি ও শাখা</th>
-                                <th class="py-3 px-4">রিকুয়েস্টকারী</th>
-                                <th class="py-3 px-4">সময়</th>
-                                <th class="py-3 px-4 text-right no-print">অ্যাকশন</th>
-                            </tr>
-                        </thead>
-                        <tbody id="duty-requests-body" class="divide-y divide-slate-100 text-sm"></tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!-- Duty Removal / Addition History -->
-            <div class="bg-white rounded-2xl shadow-sm border border-teal-200 overflow-hidden">
-                <div class="p-4 sm:p-5 border-b border-teal-200 bg-teal-50/50 flex items-center justify-between">
-                    <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
-                        <i data-lucide="file-text" class="w-5 h-5 text-teal-700"></i>
-                        অফিস ডিউটি বাদ ও যুক্ত করার ইতিহাস (শুধুমাত্র Developer)
-                    </h3>
-                </div>
-                <div class="overflow-x-auto custom-scrollbar">
-                    <table class="w-full text-left border-collapse min-w-[700px]">
-                        <thead>
-                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 text-xs sm:text-sm font-semibold">
-                                <th class="py-3 px-4 w-14 text-center">ক্রম</th>
-                                <th class="py-3 px-4">কনস্টেবল (ব্রাশ নং)</th>
-                                <th class="py-3 px-4">ধরন</th>
-                                <th class="py-3 px-4">রিকুয়েস্টকারী</th>
-                                <th class="py-3 px-4">অনুমোদনকারী (Developer)</th>
-                                <th class="py-3 px-4">সময়</th>
-                            </tr>
-                        </thead>
-                        <tbody id="duty-history-body" class="divide-y divide-slate-100 text-sm"></tbody>
-                    </table>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                <div class="p-4 sm:p-5 border-b border-slate-200 flex items-center justify-between">
-                    <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
-                        <i data-lucide="smartphone" class="w-5 h-5 text-teal-600"></i>
-                        ডিভাইস কানেকশন হিস্ট্রি ও IP Address
-                    </h3>
-                    <div class="flex gap-2 no-print">
-                        <button type="button" onclick="window.print()" class="bg-slate-700 text-white text-xs font-bold px-3 py-1.5 rounded-xl">প্রিন্ট</button>
-                        <button type="button" onclick="exportTableToCSV('device-logs-table', 'device_logs.csv')" class="bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl">CSV</button>
-                    </div>
-                </div>
-                <div class="overflow-x-auto custom-scrollbar">
-                    <table id="device-logs-table" class="w-full text-left border-collapse min-w-[750px]">
-                        <thead>
-                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 text-xs sm:text-sm font-semibold">
-                                <th class="py-3 px-4 w-14 text-center">ক্রম</th>
-                                <th class="py-3 px-4">আইডি / ইউজার</th>
-                                <th class="py-3 px-4">ডিভাইস / ব্রাউজার</th>
-                                <th class="py-3 px-4">IP Address</th>
-                                <th class="py-3 px-4">লোকেশন</th>
-                                <th class="py-3 px-4">শুরুর সময়</th>
-                                <th class="py-3 px-4">শেষ সময়</th>
-                                <th class="py-3 px-4">অবস্থা</th>
-                            </tr>
-                        </thead>
-                        <tbody id="device-logs-body" class="divide-y divide-slate-100 text-sm"></tbody>
-                    </table>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                <div class="p-4 sm:p-5 border-b border-slate-200 flex items-center justify-between">
-                    <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
-                        <i data-lucide="history" class="w-5 h-5 text-teal-600"></i>
-                        সকল এড / ইডিট / ডিলিট / ব্লকড লগস
-                    </h3>
-                    <button type="button" onclick="exportTableToCSV('activity-logs-table', 'activity_logs.csv')" class="no-print bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl">CSV</button>
-                </div>
-                <div class="overflow-x-auto custom-scrollbar">
-                    <table id="activity-logs-table" class="w-full text-left border-collapse min-w-[850px]">
-                        <thead>
-                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 text-xs sm:text-sm font-semibold">
-                                <th class="py-3 px-4 w-14 text-center">ক্রম</th>
-                                <th class="py-3 px-4">তারিখ ও সময়</th>
-                                <th class="py-3 px-4">কারীর আইডি</th>
-                                <th class="py-3 px-4">অ্যাকশন</th>
-                                <th class="py-3 px-4">বিবরণ</th>
-                                <th class="py-3 px-4">ডিভাইস / ব্রাউজার</th>
-                                <th class="py-3 px-4">লোকেশন</th>
-                            </tr>
-                        </thead>
-                        <tbody id="activity-logs-body" class="divide-y divide-slate-100 text-sm"></tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== TAB 5C: RECYCLE BIN ==================== -->
-        <section id="tab-recyclebin" class="tab-content hidden space-y-5">
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                <div class="p-4 sm:p-5 border-b border-slate-200 flex items-center justify-between">
-                    <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
-                        <i data-lucide="trash-2" class="w-5 h-5 text-rose-600"></i>
-                        রিসাইকেল বিন ডাটা বেইজ (শুধুমাত্র Developer — ডিলিট নিষিদ্ধ)
-                    </h3>
-                    <button type="button" onclick="exportTableToCSV('recyclebin-table', 'recycle_bin.csv')" class="no-print bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl">CSV</button>
-                </div>
-                <div class="overflow-x-auto custom-scrollbar">
-                    <table id="recyclebin-table" class="w-full text-left border-collapse min-w-[800px]">
-                        <thead>
-                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 text-xs sm:text-sm font-semibold">
-                                <th class="py-3 px-4 w-14 text-center">ক্রম</th>
-                                <th class="py-3 px-4">ডাটার ধরন</th>
-                                <th class="py-3 px-4">বিবরণ</th>
-                                <th class="py-3 px-4">ডিলিটকারীর আইডি</th>
-                                <th class="py-3 px-4">তারিখ ও সময়</th>
-                                <th class="py-3 px-4 text-right no-print">রিস্টোর</th>
-                            </tr>
-                        </thead>
-                        <tbody id="recyclebin-body" class="divide-y divide-slate-100 text-sm"></tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== TAB 6: USER PANEL ==================== -->
-        <section id="tab-userpanel" class="tab-content hidden space-y-5">
-            <div id="user-profile-card" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6"></div>
-
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
-                        <i data-lucide="calendar-days" class="w-5 h-5 text-teal-600"></i>
-                        মাসিক ডিউটি লিস্ট
-                    </h3>
-                    <div class="flex items-center gap-2">
-                        <input type="month" id="user-month-picker" class="text-sm border border-slate-300 rounded-xl px-3 py-1.5 bg-white">
-                        <button type="button" onclick="window.print()" class="no-print bg-slate-700 text-white text-xs font-bold px-3 py-1.5 rounded-xl">প্রিন্ট</button>
-                    </div>
-                </div>
-                <div class="overflow-x-auto custom-scrollbar">
-                    <table class="w-full text-left border-collapse min-w-[800px]">
-                        <thead>
-                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 text-xs sm:text-sm font-semibold">
-                                <th class="py-3 px-4 w-14 text-center">ক্রম</th>
-                                <th class="py-3 px-4">তারিখ</th>
-                                <th class="py-3 px-4">ব্রাশ নাম্বার</th>
-                                <th class="py-3 px-4">বিপি</th>
-                                <th class="py-3 px-4">নাম</th>
-                                <th class="py-3 px-4">পদবি</th>
-                                <th class="py-3 px-4">শাখা</th>
-                                <th class="py-3 px-4">মোবাইল নম্বর</th>
-                            </tr>
-                        </thead>
-                        <tbody id="user-monthly-duty-body" class="divide-y divide-slate-100 text-sm"></tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- ==================== LOGIN MODAL ==================== -->
-    <div id="login-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200">
-            <div class="bg-gradient-to-r from-teal-700 to-emerald-600 text-white p-5 flex items-center justify-between">
-                <div>
-                    <h3 class="text-lg font-bold flex items-center gap-2">
-                        <i data-lucide="lock" class="w-5 h-5"></i>
-                        সিস্টেম লগইন
-                    </h3>
-                    <p class="text-xs text-teal-100 mt-0.5">আপনার অনুমোদিত আইডি ও পাসওয়ার্ড দিয়ে প্রবেশ করুন</p>
-                </div>
-                <button id="close-login-modal" class="p-1.5 rounded-lg hover:bg-white/20 transition">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-            <form id="login-form" class="p-6 space-y-4">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">আইডি / ব্রাশ নাম্বার</label>
-                    <input type="text" id="login-id" required placeholder="আইডি বা ব্রাশ নাম্বার লিখুন"
-                        class="w-full px-4 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">পাসওয়ার্ড</label>
-                    <div class="relative">
-                        <input type="password" id="login-password" required placeholder="পাসওয়ার্ড লিখুন"
-                            class="w-full px-4 py-2.5 pr-11 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500">
-                        <button type="button" id="toggle-login-password" class="absolute inset-y-0 right-0 px-3 flex items-center text-slate-400 hover:text-teal-700 transition" title="পাসওয়ার্ড দেখুন / লুকান">
-                            <i data-lucide="eye" id="toggle-login-password-icon" class="w-4 h-4"></i>
-                        </button>
-                    </div>
-                </div>
-                <button type="submit" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-bold py-2.5 rounded-xl text-sm shadow transition">
-                    লগইন করুন
-                </button>
-            </form>
-        </div>
+      <div class="flex items-center gap-2">
+        <span id="token-countdown" class="hidden sm:inline-flex items-center px-2.5 py-1 rounded bg-slate-800 text-xs text-amber-300">
+          টোকেন: --s
+        </span>
+        <button
+          id="login-open-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-sm font-medium transition cursor-pointer"
+        >
+          <i data-lucide="log-in" class="w-4 h-4"></i>
+          <span>লগইন</span>
+        </button>
+        <button
+          id="logout-btn"
+          type="button"
+          class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-sm font-medium transition cursor-pointer"
+        >
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+          <span>লগআউট</span>
+        </button>
+      </div>
     </div>
+  </header>
 
-    <!-- ==================== EDIT PERSONNEL MODAL ==================== -->
-    <div id="edit-personnel-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200">
-            <div class="bg-gradient-to-r from-teal-700 to-emerald-600 text-white p-5 flex items-center justify-between">
-                <h3 class="text-lg font-bold">জনবল তথ্য ইডিট</h3>
-                <button id="close-edit-pers-modal" class="p-1.5 rounded-lg hover:bg-white/20 transition"><i data-lucide="x" class="w-5 h-5"></i></button>
-            </div>
-            <form id="edit-personnel-form" class="p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <input type="hidden" id="edit-pers-id">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-500 mb-1">বিপি নম্বর (লকড)</label>
-                    <input type="text" id="edit-pers-bp" readonly class="w-full px-3 py-2 text-sm border border-slate-200 bg-slate-100 rounded-xl text-slate-600">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-500 mb-1">নাম (লকড)</label>
-                    <input type="text" id="edit-pers-name" readonly class="w-full px-3 py-2 text-sm border border-slate-200 bg-slate-100 rounded-xl text-slate-600">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">ব্রাশ নাম্বার</label>
-                    <input type="text" id="edit-pers-brush" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">পদবি</label>
-                    <select id="edit-pers-rank" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white">
-                        <option value="কনস্টেবল">কনস্টেবল</option>
-                        <option value="নায়েক">নায়েক</option>
-                        <option value="এএসআই (সশস্ত্র)">এএসআই (সশস্ত্র)</option>
-                        <option value="এটিএসআই">এটিএসআই</option>
-                        <option value="এসআই (সশস্ত্র)">এসআই (সশস্ত্র)</option>
-                        <option value="এএসআই (নিরস্ত্র)">এএসআই (নিরস্ত্র)</option>
-                        <option value="এসআই (নিরস্ত্র)">এসআই (নিরস্ত্র)</option>
-                        <option value="ইন্সপেক্টর (নিরস্ত্র)">ইন্সপেক্টর (নিরস্ত্র)</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">শাখা</label>
-                    <select id="edit-pers-branch" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white">
-                        <option value="আরও-১ শাখা">আরও-১ শাখা</option>
-                        <option value="সার্ভিস শাখা">সার্ভিস শাখা</option>
-                        <option value="মাষ্টার রোল শাখা">মাষ্টার রোল শাখা</option>
-                        <option value="প্রসিডিং শাখা">প্রসিডিং শাখা</option>
-                        <option value="ছুটি ও পেনশন শাখা">ছুটি ও পেনশন শাখা</option>
-                        <option value="সমন শাখা">সমন শাখা</option>
-                        <option value="ডিও শাখা">ডিও শাখা</option>
-                        <option value="পনপ শাখা">পনপ শাখা</option>
-                        <option value="এসিআর শাখা">এসিআর শাখা</option>
-                        <option value="পিআইএমএস শাখা">পিআইএমএস শাখা</option>
-                        <option value="ডেসপাস শাখা">ডেসপাস শাখা</option>
-                        <option value="ডাক বাহক">ডাক বাহক</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">মোবাইল নম্বর</label>
-                    <input type="text" id="edit-pers-mobile" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">ই-মেইল</label>
-                    <input type="email" id="edit-pers-email" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">যোগদানের তারিখ</label>
-                    <input type="date" id="edit-pers-joining-date" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
-                </div>
-                <div class="sm:col-span-2 flex justify-end gap-2 pt-2">
-                    <button type="button" id="cancel-edit-pers-btn" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold">বাতিল</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl bg-teal-700 text-white text-xs font-bold">আপডেট করুন</button>
-                </div>
-            </form>
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+    <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-lg font-semibold">আজকের ডিউটি তালিকা</h2>
+          <p id="location-readout" class="text-xs text-slate-500">লোকেশন: যাচাই করা হচ্ছে...</p>
         </div>
-    </div>
-
-    <!-- ==================== OFFICE DUTY DATE PICKER MODAL ==================== -->
-    <div id="duty-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200">
-            <div class="bg-gradient-to-r from-teal-700 to-emerald-600 text-white p-5 flex items-center justify-between">
-                <div>
-                    <h3 class="text-lg font-bold">অফিস ডিউটির তারিখ নির্বাচন</h3>
-                    <p id="modal-person-info" class="text-xs text-teal-100 mt-0.5">--</p>
-                </div>
-                <button id="close-duty-modal" class="p-1.5 rounded-lg hover:bg-white/20 transition">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-            <div class="p-5">
-                <div class="flex items-center justify-between mb-4">
-                    <button id="cal-prev-month" class="p-2 rounded-xl border border-slate-200 hover:bg-slate-100">
-                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
-                    </button>
-                    <h4 id="cal-month-label" class="font-bold text-slate-800">--</h4>
-                    <button id="cal-next-month" class="p-2 rounded-xl border border-slate-200 hover:bg-slate-100">
-                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
-                    </button>
-                </div>
-                <div class="grid grid-cols-7 gap-1 text-center text-xs font-bold text-slate-500 mb-2">
-                    <div>রবি</div><div>সোম</div><div>মঙ্গল</div><div>বুধ</div><div>বৃহঃ</div><div>শুক্র</div><div>শনি</div>
-                </div>
-                <div id="cal-days-grid" class="grid grid-cols-7 gap-1.5"></div>
-                <div id="modal-absence-warning" class="hidden mt-3 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold flex items-start gap-2">
-                    <i data-lucide="ban" class="w-4 h-4 shrink-0 mt-0.5 text-rose-600"></i>
-                    <span id="modal-absence-warning-text">--</span>
-                </div>
-                <div class="mt-5 pt-4 border-t border-slate-200 flex items-center justify-between gap-3">
-                    <div class="text-xs text-slate-600">
-                        নির্বাচিত তারিখ: <span id="selected-date-text" class="font-bold text-teal-700">কোনটি নয়</span>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <button id="cancel-duty-btn" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-100 transition">বাতিল</button>
-                        <button id="confirm-duty-btn" type="button" disabled class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 disabled:bg-slate-300 text-white text-xs font-bold transition">নিশ্চিত করুন</button>
-                    </div>
-                </div>
-            </div>
+        <div class="flex items-center gap-2">
+          <button
+            id="refresh-home-btn"
+            type="button"
+            class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-sm cursor-pointer"
+          >
+            রিফ্রেশ
+          </button>
+          <button
+            id="recheck-location-btn"
+            type="button"
+            class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-sm cursor-pointer"
+          >
+            লোকেশন চেক
+          </button>
         </div>
-    </div>
+      </div>
 
-    <!-- Disconnected / Token Expired Overlay -->
-    <div id="disconnected-overlay" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-[75] hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 text-center border border-slate-200 space-y-4">
-            <div class="w-14 h-14 bg-amber-100 text-amber-700 rounded-full flex items-center justify-center mx-auto">
-                <i data-lucide="timer-off" class="w-7 h-7"></i>
-            </div>
-            <div>
-                <h3 class="text-lg font-bold text-slate-800">টোকেনের মেয়াদ শেষ</h3>
-                <p class="text-sm text-slate-600 mt-1">নতুন টোকেন নিয়ে পুনরায় সিস্টেমে যুক্ত হোন।</p>
-            </div>
-            <button id="renew-token-btn" type="button" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-bold py-2.5 rounded-xl text-sm shadow transition">
-                নতুন টোকেন নিন
-            </button>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600">
+              <th class="py-2.5 px-3">তারিখ</th>
+              <th class="py-2.5 px-3">ব্রাশ নং</th>
+              <th class="py-2.5 px-3">নাম</th>
+              <th class="py-2.5 px-3">পদবি</th>
+              <th class="py-2.5 px-3">শাখা</th>
+            </tr>
+          </thead>
+          <tbody id="duties-tbody" class="divide-y divide-slate-100">
+            <tr>
+              <td colspan="5" class="py-6 text-center text-slate-500">ডাটা লোড হচ্ছে...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="portal-panel" class="hidden bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-lg font-semibold">ব্যবহারকারী পোর্টাল</h2>
+        <span id="role-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800"></span>
+      </div>
+      <pre id="portal-output" class="bg-slate-900 text-emerald-300 text-xs p-4 rounded-lg overflow-x-auto"></pre>
+    </section>
+  </main>
+
+  <!-- Login Modal -->
+  <div
+    id="login-modal"
+    class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="login-modal-title"
+  >
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <h2 id="login-modal-title" class="text-base font-semibold">সিস্টেমে লগইন করুন</h2>
+        <button id="login-close-btn" type="button" class="text-slate-300 hover:text-white cursor-pointer" aria-label="বন্ধ করুন">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="login-form" class="p-5 space-y-4">
+        <div>
+          <label for="login-username" class="block text-sm font-medium text-slate-700 mb-1">বিপি / ইউজার আইডি</label>
+          <input
+            id="login-username"
+            name="username"
+            type="text"
+            required
+            autocomplete="username"
+            placeholder="যেমন: BP9920229921"
+            class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+          />
         </div>
-    </div>
 
-    <!-- Location Required Overlay -->
-    <div id="location-required-overlay" class="fixed inset-0 bg-slate-900/90 backdrop-blur-md z-[80] hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 text-center border border-slate-200 space-y-4">
-            <div class="w-16 h-16 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto">
-                <i data-lucide="map-pin-off" class="w-8 h-8"></i>
-            </div>
-            <div>
-                <h3 class="text-xl font-bold text-slate-800">লোকেশন অন করা বাধ্যতামূলক</h3>
-                <p id="location-error-msg" class="text-sm text-slate-600 mt-1">সার্ভারের সাথে কানেক্ট থাকতে অনুগ্রহ করে আপনার ডিভাইসের লোকেশন (GPS) অন করুন এবং ব্রাউজারে Allow দিন।</p>
-            </div>
-            <button id="retry-location-btn" type="button" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-bold py-3 rounded-xl shadow transition flex items-center justify-center gap-2">
-                <i data-lucide="map-pin" class="w-4 h-4"></i>
-                লোকেশন চালু করুন ও পুনরায় চেষ্টা করুন
-            </button>
-            <button id="fallback-ip-location-btn" type="button" class="hidden w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-xs transition flex items-center justify-center gap-2">
-                <i data-lucide="globe" class="w-4 h-4"></i>
-                GPS না পেলে IP লোকেশন দিয়ে প্রবেশ করুন
-            </button>
+        <div>
+          <label for="login-password" class="block text-sm font-medium text-slate-700 mb-1">পাসওয়ার্ড</label>
+          <input
+            id="login-password"
+            name="password"
+            type="password"
+            required
+            autocomplete="current-password"
+            placeholder="পাসওয়ার্ড লিখুন"
+            class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+          />
         </div>
-    </div>
 
-    <!-- Custom Delete Confirmation Modal -->
-    <div id="confirm-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[70] hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 text-center border border-slate-200 space-y-4">
-            <div class="w-14 h-14 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center mx-auto">
-                <i data-lucide="alert-triangle" class="w-7 h-7"></i>
-            </div>
-            <div>
-                <h3 class="text-lg font-bold text-slate-800">আপনি কি নিশ্চিত?</h3>
-                <p id="confirm-modal-message" class="text-sm text-slate-600 mt-1">এই ডাটাটি ডিলিট করে রিসাইকেল বিনে পাঠানো হবে।</p>
-            </div>
-            <div class="flex items-center justify-center gap-3 pt-2">
-                <button id="confirm-cancel-btn" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-sm transition">বাতিল</button>
-                <button id="confirm-ok-btn" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-bold py-2.5 rounded-xl text-sm shadow transition">হ্যাঁ, ডিলিট করুন</button>
-            </div>
+        <p id="login-error" class="hidden text-sm text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"></p>
+
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button
+            id="login-cancel-btn"
+            type="button"
+            class="px-4 py-2 rounded-lg border border-slate-300 hover:bg-slate-50 text-sm cursor-pointer"
+          >
+            বাতিল
+          </button>
+          <button
+            id="login-submit-btn"
+            type="submit"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium cursor-pointer"
+          >
+            <span>প্রবেশ করুন</span>
+          </button>
         </div>
+      </form>
     </div>
+  </div>
 
-    <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300">
-        <div id="toast-inner" class="flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-xl text-sm font-semibold text-white">
-            <span id="toast-message"></span>
-        </div>
+  <!-- Disconnected / Token Expired Overlay -->
+  <div
+    id="disconnected-overlay"
+    class="hidden fixed inset-0 z-[75] bg-slate-950/75 flex items-center justify-center p-4"
+  >
+    <div class="bg-white max-w-sm w-full rounded-2xl p-6 text-center space-y-4 shadow-xl">
+      <h3 class="text-lg font-bold text-slate-900">সেশনের মেয়াদ শেষ</h3>
+      <p class="text-sm text-slate-600">নতুন সেশন টোকেন নিয়ে পুনরায় যুক্ত হোন।</p>
+      <button
+        id="renew-token-btn"
+        type="button"
+        class="w-full py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-medium cursor-pointer"
+      >
+        নতুন টোকেন নিন
+      </button>
     </div>
+  </div>
 
-    <script>
-        // ==================== CONFIG (NO CREDENTIALS / NO DRAFT DATA) ====================
-        const APPS_SCRIPT_EMAIL_URL = "https://script.google.com/macros/s/AKfycbzc2ojHQEoB5aMt5L5nazILDFAxsdvfzhJgC-0zvkvhG0gN1MubH-nmkGhLgwDPX3Ra/exec";
-        const CLIENT_SIGN_KEY = window.APP_CLIENT_SIGN_KEY || "";
+  <!-- Location Required Overlay -->
+  <div
+    id="location-required-overlay"
+    class="hidden fixed inset-0 z-[80] bg-slate-950/80 flex items-center justify-center p-4"
+  >
+    <div class="bg-white max-w-md w-full rounded-2xl p-6 space-y-4 shadow-xl">
+      <h3 class="text-lg font-bold text-slate-900">লোকেশন অনুমতি প্রয়োজন</h3>
+      <p class="text-sm text-slate-600">
+        নিরাপদ হাজিরা যাচাইয়ের জন্য GPS লোকেশন অনুমতি দিন। GPS না পেলে IP লোকেশন দিয়ে প্রবেশ করতে পারেন।
+      </p>
+      <div class="flex flex-col sm:flex-row gap-2">
+        <button
+          id="retry-gps-btn"
+          type="button"
+          class="flex-1 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium cursor-pointer"
+        >
+          GPS অনুমতি দিন
+        </button>
+        <button
+          id="fallback-ip-location-btn"
+          type="button"
+          class="flex-1 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium cursor-pointer"
+        >
+          GPS না পেলে IP দিয়ে প্রবেশ করুন
+        </button>
+      </div>
+    </div>
+  </div>
 
-        const mandatoryBrushRanks = ['কনস্টেবল', 'নায়েক', 'এএসআই (সশস্ত্র)', 'এটিএসআই', 'এসআই (সশস্ত্র)'];
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-[90] bg-slate-900 text-white text-sm px-4 py-2.5 rounded-lg shadow-lg"></div>
 
-        let personnel = [];
-        let duties = [];
-        let absences = [];
-        let dutyRequests = [];
-        let dutyHistory = [];
-        let deviceLogs = [];
-        let activityLogs = [];
-        let recycleBin = [];
-        let currentUser = null;
-        let currentIpAddress = 'সংগ্রহ করা হচ্ছে...';
-        let currentLocation = 'সংগ্রহ করা হচ্ছে...';
-        let currentLocationUrl = '';
-        let verifiedCoords = null;
-        let backendToken = null;
-        let tokenExpiresAt = 0;
+  <script>
+    // এখানে আপনার প্রকাশিত Google Apps Script Web App URL বসান
+    const APP_CONFIG = {
+      API_URL: 'https://script.google.com/macros/s/AKfycbz-DzAlxKntHtWCUJeLwFR-e3g9EHye7Xi6u46x8RjQKydKGTbN9myNCl4VQTqHQSQd/exec',
+      CLIENT_SIGN_KEY: '' // Apps Script Properties-এ CLIENT_SIGN_KEY সেট করলে ঐচ্ছিকভাবে ব্যবহার করুন
+    };
 
-        // ==================== SECURITY GUARD (SIGNED API + AUDIT) ====================
-        function detectNetworkType() {
-            const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-            if (!conn) return 'unknown';
-            if (conn.type === 'wifi') return 'wifi';
-            if (conn.type === 'cellular') return `mobile_network (${conn.effectiveType || 'unknown'})`;
-            return `${conn.type || 'unknown'} (${conn.effectiveType || 'unknown'})`;
+    let sessionToken = '';
+    let tokenExpiresAt = 0;
+    let countdownTimer = null;
+    let currentUser = null;
+    let currentLocation = { source: 'unknown' };
+    let currentIpAddress = 'unknown';
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    function openLoginModal() {
+      const disc = document.getElementById('disconnected-overlay');
+      if (disc && !disc.classList.contains('hidden')) {
+        disc.classList.add('hidden');
+      }
+      const errEl = document.getElementById('login-error');
+      if (errEl) {
+        errEl.textContent = '';
+        errEl.classList.add('hidden');
+      }
+      const modal = document.getElementById('login-modal');
+      if (modal) modal.classList.remove('hidden');
+      const userInput = document.getElementById('login-username');
+      if (userInput) userInput.focus();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeLoginModal() {
+      const modal = document.getElementById('login-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function startTokenCountdown(expiresInSec) {
+      clearInterval(countdownTimer);
+      tokenExpiresAt = Date.now() + Number(expiresInSec || 120) * 1000;
+      const badge = document.getElementById('token-countdown');
+      if (badge) badge.classList.remove('hidden');
+
+      const tick = () => {
+        const rem = Math.max(0, Math.ceil((tokenExpiresAt - Date.now()) / 1000));
+        if (badge) badge.textContent = `টোকেন: ${rem}s`;
+        if (rem <= 0) {
+          clearInterval(countdownTimer);
+          sessionToken = '';
+          if (!currentUser) {
+            const disc = document.getElementById('disconnected-overlay');
+            if (disc) disc.classList.remove('hidden');
+          }
         }
+      };
+      tick();
+      countdownTimer = setInterval(tick, 1000);
+    }
 
-        async function hmacHex(message, key) {
-            if (!key) return '';
-            const enc = new TextEncoder();
-            const cryptoKey = await crypto.subtle.importKey('raw', enc.encode(key), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-            const sig = await crypto.subtle.sign('HMAC', cryptoKey, enc.encode(message));
-            return Array.from(new Uint8Array(sig)).map(b => b.toString(16).padStart(2, '0')).join('');
+    function updateAuthUI() {
+      const statusEl = document.getElementById('session-status');
+      const loginBtn = document.getElementById('login-open-btn');
+      const logoutBtn = document.getElementById('logout-btn');
+      const panel = document.getElementById('portal-panel');
+      const badge = document.getElementById('role-badge');
+
+      if (currentUser) {
+        if (statusEl) statusEl.textContent = `${currentUser.name} (${currentUser.username}) — ${currentUser.role}`;
+        if (loginBtn) loginBtn.classList.add('hidden');
+        if (logoutBtn) logoutBtn.classList.remove('hidden');
+        if (panel) panel.classList.remove('hidden');
+        if (badge) badge.textContent = currentUser.role;
+      } else {
+        if (statusEl) statusEl.textContent = 'অবস্থা: অতিথি (Guest)';
+        if (loginBtn) loginBtn.classList.remove('hidden');
+        if (logoutBtn) logoutBtn.classList.add('hidden');
+        if (panel) panel.classList.add('hidden');
+      }
+    }
+
+    async function signPayload(origin, action, ts, nonce, token) {
+      if (!APP_CONFIG.CLIENT_SIGN_KEY || !window.crypto || !crypto.subtle) return '';
+      const msg = `${origin}|${action}|${ts}|${nonce}|${token}`;
+      const enc = new TextEncoder();
+      const key = await crypto.subtle.importKey(
+        'raw',
+        enc.encode(APP_CONFIG.CLIENT_SIGN_KEY),
+        { name: 'HMAC', hash: 'SHA-256' },
+        false,
+        ['sign']
+      );
+      const sigBuf = await crypto.subtle.sign('HMAC', key, enc.encode(msg));
+      return Array.from(new Uint8Array(sigBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function callApi(action, extra = {}) {
+      if (!APP_CONFIG.API_URL || APP_CONFIG.API_URL.includes('YOUR_DEPLOYMENT_ID')) {
+        throw new Error('APP_CONFIG.API_URL সেট করা হয়নি।');
+      }
+
+      const origin = window.location.origin || 'null';
+      const ts = Math.floor(Date.now() / 1000);
+      const nonce = `${ts}_${Math.random().toString(36).slice(2, 10)}`;
+      const token = extra.token !== undefined ? extra.token : sessionToken;
+      const sig = await signPayload(origin, action, ts, nonce, token);
+
+      const body = Object.assign({
+        action,
+        origin,
+        clientIp: currentIpAddress,
+        location: currentLocation,
+        token,
+        ts,
+        nonce,
+        sig
+      }, extra);
+
+      const res = await fetch(APP_CONFIG.API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(body)
+      });
+
+      const data = await res.json();
+      if (!data || data.ok === false) {
+        throw new Error((data && data.message) || 'সার্ভার থেকে ত্রুটি এসেছে।');
+      }
+      return data;
+    }
+
+    async function initGuestToken() {
+      try {
+        const data = await callApi('initGuest', { token: '' });
+        sessionToken = data.token;
+        startTokenCountdown(data.expiresIn || 120);
+        await loadHomeDuties();
+      } catch (err) {
+        showToast(err.message || 'গেস্ট টোকেন আনা যায়নি');
+      }
+    }
+
+    async function loadHomeDuties() {
+      const tbody = document.getElementById('duties-tbody');
+      if (!tbody) return;
+      try {
+        const data = await callApi('getHome');
+        const duties = Array.isArray(data.duties) ? data.duties : [];
+        if (!duties.length) {
+          tbody.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-slate-500">কোনো ডিউটি রেকর্ড নেই।</td></tr>';
+          return;
         }
+        tbody.innerHTML = duties.map(d => `
+          <tr>
+            <td class="py-2.5 px-3">${escapeHtml(d.date || '')}</td>
+            <td class="py-2.5 px-3">${escapeHtml(d.brushNo || '')}</td>
+            <td class="py-2.5 px-3">${escapeHtml(d.name || '')}</td>
+            <td class="py-2.5 px-3">${escapeHtml(d.rank || '')}</td>
+            <td class="py-2.5 px-3">${escapeHtml(d.branch || '')}</td>
+          </tr>
+        `).join('');
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-rose-600">${escapeHtml(err.message)}</td></tr>`;
+      }
+    }
 
-        function randomNonce() {
-            const arr = new Uint8Array(16);
-            crypto.getRandomValues(arr);
-            return Array.from(arr).map(b => b.toString(16).padStart(2, '0')).join('');
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function setLocationReadout(text) {
+      const el = document.getElementById('location-readout');
+      if (el) el.textContent = `লোকেশন: ${text}`;
+    }
+
+    function requestMandatoryLocation() {
+      const overlay = document.getElementById('location-required-overlay');
+      if (!navigator.geolocation) {
+        if (overlay) overlay.classList.remove('hidden');
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          currentLocation = {
+            source: 'gps',
+            lat: Number(pos.coords.latitude.toFixed(6)),
+            lng: Number(pos.coords.longitude.toFixed(6)),
+            accuracy: Math.round(pos.coords.accuracy)
+          };
+          setLocationReadout(`${currentLocation.lat}, ${currentLocation.lng} (GPS)`);
+          if (overlay) overlay.classList.add('hidden');
+          if (!sessionToken) initGuestToken();
+        },
+        () => {
+          if (overlay) overlay.classList.remove('hidden');
+        },
+        { enableHighAccuracy: true, timeout: 7000, maximumAge: 0 }
+      );
+    }
+
+    async function useFallbackIpLocation() {
+      const overlay = document.getElementById('location-required-overlay');
+      const fallbackBtn = document.getElementById('fallback-ip-location-btn');
+      if (fallbackBtn) fallbackBtn.disabled = true;
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 4000);
+
+      try {
+        const res = await fetch('https://ipapi.co/json/', { signal: controller.signal });
+        const data = await res.json();
+        currentIpAddress = data.ip || 'unknown';
+        if (data && data.latitude && data.longitude) {
+          currentLocation = {
+            source: 'ip',
+            ip: currentIpAddress,
+            lat: Number(data.latitude),
+            lng: Number(data.longitude),
+            city: data.city || ''
+          };
+          setLocationReadout(`${data.city || 'IP'} (${currentIpAddress})`);
+        } else {
+          currentLocation = { source: 'ip', ip: currentIpAddress };
+          setLocationReadout(`IP: ${currentIpAddress}`);
         }
+      } catch (_) {
+        currentLocation = { source: 'ip', ip: currentIpAddress };
+        setLocationReadout(`IP: ${currentIpAddress}`);
+      } finally {
+        clearTimeout(timer);
+        if (fallbackBtn) fallbackBtn.disabled = false;
+      }
 
-        async function callSecureApi(body) {
-            if (!APPS_SCRIPT_EMAIL_URL || APPS_SCRIPT_EMAIL_URL.includes('YOUR_DEPLOYED')) return null;
-            const origin = window.location.origin;
-            const ts = Math.floor(Date.now() / 1000);
-            const nonce = randomNonce();
-            const action = body.action || '';
-            const token = backendToken || '';
-            const sig = await hmacHex([origin, action, ts, nonce, token].join('|'), CLIENT_SIGN_KEY);
-            const url = `${APPS_SCRIPT_EMAIL_URL}?origin=${encodeURIComponent(origin)}&clientIp=${encodeURIComponent(currentIpAddress || '')}`;
+      if (overlay) overlay.classList.add('hidden');
+      showToast('IP লোকেশন ব্যবহার করে যুক্ত হয়েছে');
+      await initGuestToken();
 
-            try {
-                const res = await fetch(url, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify(Object.assign({
-                        origin, ts, nonce, sig, token,
-                        clientIp: currentIpAddress,
-                        networkType: detectNetworkType(),
-                        location: verifiedCoords
-                    }, body))
-                });
-                const data = await res.json();
-                if (data && data.locationRequired) {
-                    requestMandatoryLocation();
-                }
-                return data;
-            } catch (e) {
-                return null;
-            }
+      if (!currentUser) {
+        openLoginModal();
+      }
+    }
+
+    async function handleLoginSubmit(e) {
+      e.preventDefault();
+      const username = document.getElementById('login-username').value.trim();
+      const password = document.getElementById('login-password').value;
+      const errEl = document.getElementById('login-error');
+      const submitBtn = document.getElementById('login-submit-btn');
+
+      if (!username || !password) return;
+      if (errEl) errEl.classList.add('hidden');
+      if (submitBtn) submitBtn.disabled = true;
+
+      try {
+        const data = await callApi('login', { username, password });
+        currentUser = {
+          username: data.username,
+          name: data.name,
+          role: data.role
+        };
+        sessionToken = data.token;
+        startTokenCountdown(data.expiresIn || 300);
+        updateAuthUI();
+        closeLoginModal();
+        document.getElementById('login-form').reset();
+        showToast(`স্বাগতম, ${currentUser.name}`);
+
+        const roleUpper = String(currentUser.role || '').toUpperCase();
+        const outputEl = document.getElementById('portal-output');
+        if (outputEl) {
+          if (roleUpper === 'ADMIN' || roleUpper === 'DEVELOPER' || roleUpper === 'DEVLOPER') {
+            const all = await callApi('getAllData');
+            outputEl.textContent = JSON.stringify(all, null, 2);
+          } else {
+            const userData = await callApi('getUserData');
+            outputEl.textContent = JSON.stringify(userData, null, 2);
+          }
         }
-
-        async function syncServerData() {
-            if (!backendToken) return;
-            if (!currentUser) {
-                const res = await callSecureApi({ action: 'getHome' });
-                if (res && res.ok) {
-                    duties = Array.isArray(res.duties) ? res.duties : [];
-                    renderHomeTab();
-                }
-                return;
-            }
-            const role = String(currentUser.role || '').toLowerCase();
-            if (role === 'user') {
-                const res = await callSecureApi({ action: 'getUserData' });
-                if (res && res.ok) {
-                    duties = Array.isArray(res.duties) ? res.duties : [];
-                    if (res.profile) personnel = [res.profile];
-                    renderAll();
-                }
-                return;
-            }
-            const allRes = await callSecureApi({ action: 'getAllData' });
-            if (allRes && allRes.ok) {
-                personnel = Array.isArray(allRes.personnel) ? allRes.personnel : [];
-                duties = Array.isArray(allRes.duties) ? allRes.duties : [];
-                absences = Array.isArray(allRes.absences) ? allRes.absences : [];
-                dutyRequests = Array.isArray(allRes.dutyRequests) ? allRes.dutyRequests : [];
-                dutyHistory = Array.isArray(allRes.dutyHistory) ? allRes.dutyHistory : [];
-            }
-            if (role === 'devloper' || role === 'developer') {
-                const [rbRes, audRes] = await Promise.all([
-                    callSecureApi({ action: 'getRecycleBin' }),
-                    callSecureApi({ action: 'getAuditLogs' })
-                ]);
-                if (rbRes && rbRes.ok) recycleBin = Array.isArray(rbRes.items) ? rbRes.items : [];
-                if (audRes && audRes.ok && Array.isArray(audRes.logs)) {
-                    const rows = audRes.logs.slice(1);
-                    activityLogs = rows.map((r, i) => ({
-                        id: 'srv_aud_' + i,
-                        time: r[0] || '',
-                        actorId: `${r[2] || ''} (${r[3] || ''})`,
-                        action: r[1] || '',
-                        detail: r[6] || '',
-                        device: r[4] || '',
-                        location: r[5] || '',
-                        severity: r[7] || 'INFO'
-                    }));
-                }
-            }
-            renderAll();
+      } catch (err) {
+        if (errEl) {
+          errEl.textContent = err.message || 'লগইন ব্যর্থ হয়েছে।';
+          errEl.classList.remove('hidden');
         }
-
-        async function initGuestToken() {
-            const res = await callSecureApi({ action: 'initGuest' });
-            if (res && res.ok && res.token) {
-                backendToken = res.token;
-                tokenExpiresAt = Date.now() + (res.expiresIn || 120) * 1000;
-                await syncServerData();
-            }
-        }
-
-        function bindBrowserAuditHooks() {
-            document.addEventListener('copy', () => {
-                const len = (window.getSelection && window.getSelection().toString().length) || 0;
-                addActivityLog('কপি', `ডাটা কপি করা হয়েছে (দৈর্ঘ্য: ${len})`, null, 'WARN');
-                callSecureApi({ action: 'auditEvent', eventType: 'COPY', details: `Copied length=${len}` });
-            });
-            window.addEventListener('beforeprint', () => {
-                addActivityLog('প্রিন্ট', 'প্রিন্ট ডায়ালগ খোলা হয়েছে', null, 'WARN');
-                callSecureApi({ action: 'auditEvent', eventType: 'PRINT', details: 'Print triggered' });
-            });
-            document.addEventListener('click', (e) => {
-                const btn = e.target.closest('button');
-                if (btn && btn.textContent && btn.textContent.includes('CSV')) {
-                    addActivityLog('ডাউনলোড', `CSV ডাউনলোড: ${btn.textContent.trim()}`, null, 'WARN');
-                    callSecureApi({ action: 'auditEvent', eventType: 'DOWNLOAD', details: btn.textContent.trim() });
-                }
-            });
-        }
-
-        // ==================== HELPERS ====================
-        const bnDigits = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
-        const bnMonths = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
-
-        function toBnNum(val) {
-            return String(val ?? '').replace(/\d/g, d => bnDigits[d]);
-        }
-
-        function formatDateEn(isoDate) {
-            if (!isoDate) return '—';
-            const [y, m, d] = isoDate.split('-').map(Number);
-            const enMonths = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-            return `${d} ${enMonths[m - 1]}, ${y}`;
-        }
-
-        function formatDateBn(isoDate) {
-            if (!isoDate) return '—';
-            const [y, m, d] = isoDate.split('-').map(Number);
-            return `${toBnNum(d)} ${bnMonths[m - 1]}, ${toBnNum(y)}`;
-        }
-
-        function addDaysISO(isoDate, days) {
-            const d = new Date(isoDate + 'T00:00:00');
-            d.setDate(d.getDate() + days);
-            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-        }
-
-        function getTodayISO() {
-            const d = new Date();
-            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-        }
-
-        function getNowTimeStr() {
-            const d = new Date();
-            return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}`;
-        }
-
-        function getDeviceName() {
-            const ua = navigator.userAgent || '';
-            let browser = 'Browser';
-            if (/Edg\//i.test(ua)) browser = 'Edge';
-            else if (/OPR\//i.test(ua) || /Opera/i.test(ua)) browser = 'Opera';
-            else if (/Chrome\//i.test(ua)) browser = 'Chrome';
-            else if (/Firefox\//i.test(ua)) browser = 'Firefox';
-            else if (/Safari\//i.test(ua)) browser = 'Safari';
-
-            let device = 'Web Device';
-            if (/Android/i.test(ua)) {
-                const match = ua.match(/Android[^;]*;\s*([^;)\n]+?)(?:\s*Build\/|[;)])/i);
-                const model = match && match[1] ? match[1].trim() : '';
-                device = model ? `Android (${model})` : 'Android Phone';
-            } else if (/iPhone/i.test(ua)) {
-                device = 'iPhone';
-            } else if (/iPad/i.test(ua)) {
-                device = 'iPad';
-            } else if (/Windows NT 10\.0/i.test(ua)) {
-                device = 'Windows 10/11 PC';
-            } else if (/Windows/i.test(ua)) {
-                device = 'Windows PC';
-            } else if (/Macintosh|Mac OS X/i.test(ua)) {
-                device = 'Mac Computer';
-            } else if (/Linux/i.test(ua)) {
-                device = 'Linux PC';
-            }
-            return `${device} - ${browser} [${detectNetworkType()}]`;
-        }
-
-        async function fetchClientIP() {
-            try {
-                const res = await fetch('https://api.ipify.org?format=json');
-                const data = await res.json();
-                currentIpAddress = data.ip || 'Unknown';
-            } catch (e) {
-                currentIpAddress = 'Unknown';
-            }
-            if (deviceLogs.length > 0 && deviceLogs[0].ip === 'সংগ্রহ করা হচ্ছে...') {
-                deviceLogs[0].ip = currentIpAddress;
-                renderDevLogsTab();
-            }
-        }
-
-        function requestMandatoryLocation() {
-            const overlay = document.getElementById('location-required-overlay');
-            const errMsg = document.getElementById('location-error-msg');
-            const fallbackBtn = document.getElementById('fallback-ip-location-btn');
-            if (!navigator.geolocation) {
-                if (errMsg) errMsg.textContent = 'আপনার ব্রাউজারে লোকেশন (Geolocation) সাপোর্ট করে না।';
-                if (fallbackBtn) fallbackBtn.classList.remove('hidden');
-                if (overlay) overlay.classList.remove('hidden');
-                if (window.lucide) lucide.createIcons();
-                return;
-            }
-            navigator.geolocation.getCurrentPosition(
-                (pos) => {
-                    const lat = pos.coords.latitude.toFixed(6);
-                    const lng = pos.coords.longitude.toFixed(6);
-                    verifiedCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude, accuracy: pos.coords.accuracy };
-                    currentLocation = `${lat}, ${lng}`;
-                    currentLocationUrl = `https://www.google.com/maps?q=${lat},${lng}`;
-                    if (overlay) overlay.classList.add('hidden');
-                    if (deviceLogs.length > 0 && (!deviceLogs[0].location || deviceLogs[0].location === 'সংগ্রহ করা হচ্ছে...')) {
-                        deviceLogs[0].location = currentLocation;
-                        deviceLogs[0].locationUrl = currentLocationUrl;
-                    }
-                    if (activityLogs.length > 0 && (!activityLogs[0].location || activityLogs[0].location === 'সংগ্রহ করা হচ্ছে...')) {
-                        activityLogs[0].location = currentLocation;
-                        activityLogs[0].locationUrl = currentLocationUrl;
-                    }
-                    initGuestToken();
-                    renderDevLogsTab();
-                },
-                (err) => {
-                    verifiedCoords = null;
-                    if (errMsg) {
-                        errMsg.textContent = err.code === 1
-                            ? 'লোকেশন পারমিশন ডিনাইড হয়েছে! ব্রাউজারের সেটিংস থেকে Allow করুন অথবা নিচের বাটনে ক্লিক করে IP লোকেশন দিয়ে প্রবেশ করুন।'
-                            : 'ডিভাইসের GPS লোকেশন সিগন্যাল পাওয়া যাচ্ছে না। অনুগ্রহ করে পুনরায় চেষ্টা করুন অথবা IP লোকেশন ব্যবহার করুন।';
-                    }
-                    if (fallbackBtn) fallbackBtn.classList.remove('hidden');
-                    if (overlay) overlay.classList.remove('hidden');
-                    if (window.lucide) lucide.createIcons();
-                },
-                { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 }
-            );
-        }
-
-        async function useFallbackIpLocation() {
-            const overlay = document.getElementById('location-required-overlay');
-            try {
-                const res = await fetch('https://ipapi.co/json/');
-                const data = await res.json();
-                if (data.latitude && data.longitude) {
-                    verifiedCoords = { lat: Number(data.latitude), lng: Number(data.longitude), accuracy: 5000 };
-                    currentLocation = `${data.latitude}, ${data.longitude} (${data.city || 'IP'})`;
-                    currentLocationUrl = `https://www.google.com/maps?q=${data.latitude},${data.longitude}`;
-                } else {
-                    currentLocation = `IP: ${currentIpAddress}`;
-                    currentLocationUrl = '';
-                }
-            } catch (e) {
-                currentLocation = `IP: ${currentIpAddress}`;
-                currentLocationUrl = '';
-            }
-            if (deviceLogs.length > 0) {
-                deviceLogs[0].location = currentLocation;
-                deviceLogs[0].locationUrl = currentLocationUrl;
-            }
-            if (overlay) overlay.classList.add('hidden');
-            initGuestToken();
-            renderDevLogsTab();
-            showToast('IP লোকেশন ব্যবহার করে যুক্ত হয়েছে');
-        }
-
-        function addActivityLog(action, detail, payload = null, severity = 'INFO') {
-            const logEntry = {
-                id: 'act_' + Date.now() + Math.random().toString(36).slice(2, 5),
-                time: getNowTimeStr(),
-                actorId: currentUser ? `${currentUser.id} (${currentUser.name})` : 'Guest (ভিউয়ার)',
-                action,
-                detail,
-                severity,
-                ip: currentIpAddress,
-                device: getDeviceName(),
-                location: currentLocation,
-                locationUrl: currentLocationUrl
-            };
-            activityLogs.unshift(logEntry);
-            if (activityLogs.length > 200) activityLogs.pop();
-            if (['এড', 'ইডিট', 'ডিলিট', 'রিস্টোর', 'Approve', 'রিকুয়েস্ট', 'ব্লকড'].includes(action)) {
-                callSecureApi({ action: 'auditEvent', eventType: logEntry.action, details: logEntry.detail });
-            }
-        }
-
-        function exportTableToCSV(tableId, filename) {
-            const table = document.getElementById(tableId);
-            if (!table) return;
-            const rows = Array.from(table.querySelectorAll('tr'));
-            const csv = rows.map(row => {
-                const cols = Array.from(row.querySelectorAll('th, td'))
-                    .filter(cell => !cell.classList.contains('no-print'));
-                return cols.map(cell => `"${cell.innerText.replace(/\n/g, ' ').replace(/"/g, '""').trim()}"`).join(',');
-            }).join('\n');
-
-            const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
-            const link = document.createElement('a');
-            link.href = URL.createObjectURL(blob);
-            link.download = filename;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            showToast(`${filename} ডাউনলোড হয়েছে`);
-        }
-
-        let toastTimer = null;
-        function showToast(msg, type = 'success') {
-            const toast = document.getElementById('toast');
-            const inner = document.getElementById('toast-inner');
-            const text = document.getElementById('toast-message');
-            if (!toast || !inner || !text) return;
-            text.textContent = msg;
-            inner.className = `flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-xl text-sm font-semibold text-white ${type === 'error' ? 'bg-rose-600' : 'bg-teal-700'}`;
-            toast.classList.remove('hidden');
-            if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
-        }
-
-        let confirmCallback = null;
-        function showConfirmModal(message, onConfirm, confirmText = 'হ্যাঁ, ডিলিট করুন', btnColorClass = 'bg-rose-600 hover:bg-rose-700') {
-            const modal = document.getElementById('confirm-modal');
-            const msgEl = document.getElementById('confirm-modal-message');
-            const okBtn = document.getElementById('confirm-ok-btn');
-            if (!modal || !msgEl) return;
-            msgEl.textContent = message;
-            if (okBtn) {
-                okBtn.textContent = confirmText;
-                okBtn.className = `flex-1 text-white font-bold py-2.5 rounded-xl text-sm shadow transition ${btnColorClass}`;
-            }
-            confirmCallback = onConfirm;
-            modal.classList.remove('hidden');
-            if (window.lucide) lucide.createIcons();
-        }
-
-        const todayISO = getTodayISO();
-        const maxPresentISO = addDaysISO(todayISO, 2);
-        let homeDayOffset = 0;
-        let modalPerson = null;
-        let selectedDutyDate = null;
-        let calYear = new Date().getFullYear();
-        let calMonth = new Date().getMonth();
-        let sessionTimerInterval = null;
-
-        function getLastDutyDate(brushNo) {
-            const list = duties.filter(d => String(d.brushNo) === String(brushNo)).sort((a, b) => b.date.localeCompare(a.date));
-            return list.length ? list[0].date : null;
-        }
-
-        function getAbsenceForDate(brushNo, isoDate) {
-            return absences.find(a => String(a.brushNo) === String(brushNo) && isoDate >= a.startDate && isoDate <= a.endDate) || null;
-        }
-
-        function getReasonBadgeHTML(reason) {
-            let cls = 'bg-rose-100 text-rose-700 border-rose-200';
-            if (reason === 'ডিউটি') cls = 'bg-blue-100 text-blue-700 border-blue-200';
-            else if (reason === 'ছুটি') cls = 'bg-amber-100 text-amber-800 border-amber-200';
-            else if (reason === 'ডাক') cls = 'bg-purple-100 text-purple-700 border-purple-200';
-            return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${cls}">${reason}</span>`;
-        }
-
-        function startSessionTimer() {
-            if (sessionTimerInterval) clearInterval(sessionTimerInterval);
-            let remaining = currentUser ? 300 : 120;
-            const display = document.getElementById('session-timer-display');
-            if (display) display.textContent = `${remaining}s`;
-
-            sessionTimerInterval = setInterval(() => {
-                remaining--;
-                if (display) display.textContent = `${Math.max(remaining, 0)}s`;
-                if (remaining <= 0) {
-                    clearInterval(sessionTimerInterval);
-                    backendToken = null;
-                    if (!currentUser) {
-                        document.getElementById('disconnected-overlay').classList.remove('hidden');
-                    } else {
-                        currentUser = null;
-                        updateAuthUI();
-                        document.getElementById('disconnected-overlay').classList.remove('hidden');
-                        showToast('টোকেনের মেয়াদ (৫ মিনিট) শেষ! নতুন টোকেন ও লগইন প্রয়োজন।', 'error');
-                    }
-                }
-            }, 1000);
-        }
-
-        function updateAuthUI() {
-            const loginBtn = document.getElementById('login-open-btn');
-            const logoutBtn = document.getElementById('logout-btn');
-            const badge = document.getElementById('auth-user-badge');
-            const nav = document.getElementById('main-nav');
-
-            document.querySelectorAll('.admin-only, .dev-only, .user-only').forEach(el => el.classList.add('hidden'));
-
-            if (!currentUser) {
-                loginBtn.classList.remove('hidden');
-                logoutBtn.classList.add('hidden');
-                badge.classList.add('hidden');
-                nav.classList.add('hidden');
-                switchTab('home');
-            } else {
-                loginBtn.classList.add('hidden');
-                logoutBtn.classList.remove('hidden');
-                badge.classList.remove('hidden');
-                badge.classList.add('flex');
-                nav.classList.remove('hidden');
-                document.getElementById('auth-user-name').textContent = currentUser.name;
-                document.getElementById('auth-user-role').textContent = currentUser.role;
-
-                const role = String(currentUser.role || '').toLowerCase();
-                if (role === 'admin') {
-                    document.querySelectorAll('.admin-only').forEach(el => el.classList.remove('hidden'));
-                    switchTab('distribution');
-                } else if (role === 'devloper' || role === 'developer') {
-                    document.querySelectorAll('.admin-only, .dev-only').forEach(el => el.classList.remove('hidden'));
-                    switchTab('devlogs');
-                } else if (role === 'user') {
-                    document.querySelectorAll('.user-only').forEach(el => el.classList.remove('hidden'));
-                    switchTab('userpanel');
-                }
-            }
-            startSessionTimer();
-            lucide.createIcons();
-        }
-
-        function switchTab(tabId) {
-            document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.classList.remove('tab-active');
-                btn.classList.add('text-slate-600', 'hover:bg-slate-100');
-            });
-
-            const targetSec = document.getElementById(`tab-${tabId}`);
-            const targetBtn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
-            if (targetSec) targetSec.classList.remove('hidden');
-            if (targetBtn) {
-                targetBtn.classList.add('tab-active');
-                targetBtn.classList.remove('text-slate-600', 'hover:bg-slate-100');
-            }
-            renderAll();
-        }
-
-        // ==================== RENDER FUNCTIONS ====================
-        function renderHomeTab() {
-            const targetDate = addDaysISO(todayISO, homeDayOffset);
-            const labelMap = { '-1': 'গতকালের ডিউটি', '0': 'আজকের ডিউটি', '1': 'আগামীকালের ডিউটি' };
-            document.getElementById('home-day-badge').textContent = labelMap[String(homeDayOffset)] || 'অফিস ডিউটি';
-            document.getElementById('home-duty-date').textContent = formatDateEn(targetDate);
-
-            document.getElementById('home-prev-btn').disabled = homeDayOffset <= -1;
-            document.getElementById('home-next-btn').disabled = homeDayOffset >= 1;
-            document.getElementById('home-prev-btn').classList.toggle('opacity-40', homeDayOffset <= -1);
-            document.getElementById('home-next-btn').classList.toggle('opacity-40', homeDayOffset >= 1);
-
-            const activeClasses = ['bg-teal-700', 'hover:bg-teal-800', 'text-white'];
-            const inactiveClasses = ['bg-white', 'border', 'border-slate-300', 'hover:bg-slate-100', 'text-slate-700'];
-            [{ id: 'home-prev-btn', offset: -1 }, { id: 'home-today-btn', offset: 0 }, { id: 'home-next-btn', offset: 1 }].forEach(({ id, offset }) => {
-                const btn = document.getElementById(id);
-                if (!btn) return;
-                const isActive = homeDayOffset === offset;
-                btn.classList.remove(...(isActive ? inactiveClasses : activeClasses));
-                btn.classList.add(...(isActive ? activeClasses : inactiveClasses));
-            });
-
-            const dayDuties = duties.filter(d => d.date === targetDate);
-            const container = document.getElementById('home-duty-container');
-            if (dayDuties.length === 0) {
-                container.innerHTML = `
-                    <div class="text-center py-12">
-                        <div class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-3 text-slate-400">
-                            <i data-lucide="calendar-x" class="w-8 h-8"></i>
-                        </div>
-                        <p class="text-slate-500 font-semibold text-base">এই তারিখে কোনো অফিস ডিউটি নির্ধারিত নেই</p>
-                    </div>`;
-            } else {
-                container.innerHTML = `
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 w-full">
-                        ${dayDuties.map(d => `
-                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 hover:shadow-md transition-all">
-                                <div class="flex items-start justify-between gap-2 mb-4">
-                                    <div>
-                                        <span class="text-xs font-bold text-teal-700 bg-teal-100 px-2.5 py-1 rounded-full">ব্রাশ নং: ${toBnNum(d.brushNo)}</span>
-                                        <h3 class="text-xl font-bold text-slate-800 mt-2">${d.name}</h3>
-                                        <p class="text-sm font-medium text-slate-500">${d.rank}</p>
-                                    </div>
-                                    <div class="bg-teal-700 text-white p-2.5 rounded-xl">
-                                        <i data-lucide="shield" class="w-5 h-5"></i>
-                                    </div>
-                                </div>
-                                <div class="space-y-2 text-sm border-t border-slate-200 pt-3">
-                                    <div class="flex items-center gap-2 text-slate-700">
-                                        <i data-lucide="building-2" class="w-4 h-4 text-teal-600"></i>
-                                        <span>${d.branch || '—'}</span>
-                                    </div>
-                                    <div class="flex items-center gap-2 text-slate-700">
-                                        <i data-lucide="phone" class="w-4 h-4 text-teal-600"></i>
-                                        <span>${d.mobile || '—'}</span>
-                                    </div>
-                                </div>
-                            </div>
-                        `).join('')}
-                    </div>`;
-            }
-            lucide.createIcons();
-        }
-
-        function renderBrushDatalist() {
-            const dl = document.getElementById('brush-datalist');
-            if (!dl) return;
-            dl.innerHTML = personnel.map(p => `<option value="${p.brushNo}">${p.name} (${p.rank})</option>`).join('');
-        }
-
-        function renderDistributionTab() {
-            const refDate = document.getElementById('dist-ref-date')?.value || todayISO;
-            const tbody = document.getElementById('distribution-table-body');
-            if (!tbody) return;
-
-            const constables = personnel.filter(p => p.rank === 'কনস্টেবল');
-            const sorted = [...constables].sort((a, b) => {
-                const da = a.forcedLastAt || getLastDutyDate(a.brushNo) || '0000-00-00';
-                const db = b.forcedLastAt || getLastDutyDate(b.brushNo) || '0000-00-00';
-                if (da !== db) return da.localeCompare(db);
-                return String(a.brushNo).localeCompare(String(b.brushNo), undefined, { numeric: true });
-            });
-
-            tbody.innerHTML = sorted.length === 0
-                ? `<tr><td colspan="10" class="py-8 text-center text-slate-400">সার্ভার থেকে জনবল ডাটা পাওয়া যায়নি</td></tr>`
-                : sorted.map((p, idx) => {
-                    const lastDate = getLastDutyDate(p.brushNo);
-                    const abs = getAbsenceForDate(p.brushNo, refDate);
-                    const statusHTML = abs
-                        ? getReasonBadgeHTML(abs.reason)
-                        : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700 border border-emerald-200">হাজির</span>`;
-
-                    return `
-                        <tr class="hover:bg-slate-50">
-                            <td class="py-3 px-4 text-center text-slate-500 font-semibold">${toBnNum(idx + 1)}</td>
-                            <td class="py-3 px-4 font-bold text-slate-800">${toBnNum(p.brushNo)}</td>
-                            <td class="py-3 px-4 font-mono text-xs text-slate-700">${p.bp || '—'}</td>
-                            <td class="py-3 px-4 font-medium">${p.name}</td>
-                            <td class="py-3 px-4 text-slate-600">${p.rank}</td>
-                            <td class="py-3 px-4 text-slate-600">${p.branch || '—'}</td>
-                            <td class="py-3 px-4 text-slate-600">${p.mobile || '—'}</td>
-                            <td class="py-3 px-4 font-semibold text-teal-700">${formatDateBn(lastDate)}</td>
-                            <td class="py-3 px-4">${statusHTML}</td>
-                            <td class="py-3 px-4 text-right no-print">
-                                <button data-duty-brush="${p.brushNo}"
-                                    class="assign-duty-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-teal-700 hover:bg-teal-800 text-white shadow-sm">
-                                    অফিস ডিউটি
-                                </button>
-                            </td>
-                        </tr>`;
-                }).join('');
-
-            tbody.querySelectorAll('.assign-duty-btn').forEach(btn => {
-                btn.addEventListener('click', () => openDutyModal(btn.getAttribute('data-duty-brush')));
-            });
-        }
-
-        function renderAttendanceTab() {
-            const viewDate = document.getElementById('att-view-date')?.value || todayISO;
-            const tbody = document.getElementById('attendance-table-body');
-            if (!tbody) return;
-
-            let presentCount = 0;
-            let absentCount = 0;
-
-            tbody.innerHTML = personnel.length === 0
-                ? `<tr><td colspan="9" class="py-8 text-center text-slate-400">কোনো জনবল ডাটা নেই</td></tr>`
-                : personnel.map((p, idx) => {
-                    const abs = getAbsenceForDate(p.brushNo, viewDate);
-                    const beforeJoin = p.joiningDate && viewDate < p.joiningDate;
-                    const afterMax = viewDate > maxPresentISO;
-
-                    let statusHTML = '';
-                    if (beforeJoin) {
-                        statusHTML = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-500">যোগদান করেনি</span>`;
-                    } else if (afterMax) {
-                        statusHTML = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-400">আসন্ন</span>`;
-                    } else if (abs) {
-                        absentCount++;
-                        statusHTML = getReasonBadgeHTML(abs.reason);
-                    } else {
-                        presentCount++;
-                        statusHTML = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700 border border-emerald-200">হাজির</span>`;
-                    }
-                    const rangeText = abs ? `${formatDateBn(abs.startDate)} - ${formatDateBn(abs.endDate)}` : '—';
-
-                    return `
-                        <tr class="hover:bg-slate-50">
-                            <td class="py-3 px-4 text-center text-slate-500 font-semibold">${toBnNum(idx + 1)}</td>
-                            <td class="py-3 px-4 font-bold text-slate-800">${toBnNum(p.brushNo)}</td>
-                            <td class="py-3 px-4 font-mono text-xs text-slate-700">${p.bp || '—'}</td>
-                            <td class="py-3 px-4 font-medium">${p.name}</td>
-                            <td class="py-3 px-4 text-slate-600">${p.rank}</td>
-                            <td class="py-3 px-4 text-slate-600">${p.branch || '—'}</td>
-                            <td class="py-3 px-4 text-slate-600">${p.mobile || '—'}</td>
-                            <td class="py-3 px-4">${statusHTML}</td>
-                            <td class="py-3 px-4 text-xs text-slate-500">${rangeText}</td>
-                        </tr>`;
-                }).join('');
-
-            document.getElementById('att-present-count').textContent = toBnNum(presentCount);
-            document.getElementById('att-absent-count').textContent = toBnNum(absentCount);
-
-            const recBody = document.getElementById('absence-records-body');
-            const sortedAbs = [...absences].sort((a, b) => b.startDate.localeCompare(a.startDate));
-            recBody.innerHTML = sortedAbs.length === 0
-                ? `<tr><td colspan="11" class="py-6 text-center text-slate-400">কোনো অনুপস্থিতির রেকর্ড নেই</td></tr>`
-                : sortedAbs.map((a, idx) => {
-                    const p = personnel.find(x => String(x.brushNo) === String(a.brushNo));
-                    const bp = a.bp || (p ? p.bp : '') || '—';
-                    return `
-                    <tr class="hover:bg-slate-50">
-                        <td class="py-3 px-4 text-center text-slate-500 font-semibold">${toBnNum(idx + 1)}</td>
-                        <td class="py-3 px-4 font-bold text-slate-800">${toBnNum(a.brushNo)}</td>
-                        <td class="py-3 px-4 font-mono text-xs text-slate-700">${bp}</td>
-                        <td class="py-3 px-4 font-medium">${a.name}</td>
-                        <td class="py-3 px-4 text-slate-600">${a.rank}</td>
-                        <td class="py-3 px-4 text-slate-600">${a.branch || '—'}</td>
-                        <td class="py-3 px-4 text-slate-600">${a.mobile || '—'}</td>
-                        <td class="py-3 px-4">${formatDateBn(a.startDate)}</td>
-                        <td class="py-3 px-4">${formatDateBn(a.endDate)}</td>
-                        <td class="py-3 px-4">${getReasonBadgeHTML(a.reason)}</td>
-                        <td class="py-3 px-4 text-right no-print">
-                            <button data-del-abs="${a.id}" class="del-abs-btn text-rose-600 hover:bg-rose-50 px-2.5 py-1 rounded-lg text-xs font-semibold">মুছুন</button>
-                        </td>
-                    </tr>`;
-                }).join('');
-
-            recBody.querySelectorAll('.del-abs-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const id = btn.getAttribute('data-del-abs');
-                    const item = absences.find(a => a.id === id);
-                    if (!item) return;
-                    showConfirmModal(`"${item.name}"-এর অনুপস্থিতির রেকর্ডটি ডিলিট করতে চান?`, async () => {
-                        await callSecureApi({ action: 'deleteData', sheetName: 'Absences', id });
-                        absences = absences.filter(a => a.id !== id);
-                        renderAll();
-                        showToast('রেকর্ড ডিলিট হয়েছে');
-                    });
-                });
-            });
-        }
-
-        function renderDutyDbTab() {
-            const q = (document.getElementById('duty-search')?.value || '').toLowerCase().trim();
-            const tbody = document.getElementById('dutydb-table-body');
-            if (!tbody) return;
-
-            const filtered = duties
-                .filter(d => !q || String(d.brushNo).includes(q) || (d.bp || '').toLowerCase().includes(q) || d.name.toLowerCase().includes(q) || (d.branch || '').toLowerCase().includes(q))
-                .sort((a, b) => b.date.localeCompare(a.date));
-
-            tbody.innerHTML = filtered.length === 0
-                ? `<tr><td colspan="9" class="py-8 text-center text-slate-400">কোনো ডিউটি রেকর্ড পাওয়া যায়নি</td></tr>`
-                : filtered.map((d, idx) => {
-                    const p = personnel.find(x => String(x.brushNo) === String(d.brushNo));
-                    const bp = d.bp || (p ? p.bp : '') || '—';
-                    const isLocked = d.date < todayISO;
-                    return `
-                    <tr class="hover:bg-slate-50">
-                        <td class="py-3 px-4 text-center text-slate-500 font-semibold">${toBnNum(idx + 1)}</td>
-                        <td class="py-3 px-4 font-semibold text-teal-700">${formatDateBn(d.date)}</td>
-                        <td class="py-3 px-4 font-bold text-slate-800">${toBnNum(d.brushNo)}</td>
-                        <td class="py-3 px-4 font-mono text-xs text-slate-700">${bp}</td>
-                        <td class="py-3 px-4 font-medium">${d.name}</td>
-                        <td class="py-3 px-4 text-slate-600">${d.rank}</td>
-                        <td class="py-3 px-4 text-slate-600">${d.branch || '—'}</td>
-                        <td class="py-3 px-4 text-slate-600">${d.mobile || '—'}</td>
-                        <td class="py-3 px-4 text-right no-print">
-                            ${isLocked
-                                ? `<span class="inline-flex items-center gap-1 text-slate-400 text-xs font-semibold px-2.5 py-1 bg-slate-100 rounded-lg"><i data-lucide="lock" class="w-3 h-3"></i> লকড</span>`
-                                : `<button data-del-duty="${d.id}" class="del-duty-btn text-rose-600 hover:bg-rose-50 px-3 py-1 rounded-lg text-xs font-semibold border border-rose-200">মুছুন</button>`
-                            }
-                        </td>
-                    </tr>`;
-                }).join('');
-
-            tbody.querySelectorAll('.del-duty-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const id = btn.getAttribute('data-del-duty');
-                    const item = duties.find(d => d.id === id);
-                    if (!item) return;
-                    showConfirmModal(`"${item.name}" (${formatDateBn(item.date)})-এর ডিউটি রেকর্ডটি ডিলিট করতে চান?`, async () => {
-                        await callSecureApi({ action: 'deleteData', sheetName: 'Duties', id });
-                        duties = duties.filter(d => d.id !== id);
-                        renderAll();
-                        showToast('ডিউটি রেকর্ড ডিলিট হয়েছে');
-                    });
-                });
-            });
-        }
-
-        function renderPersonnelTab() {
-            const tbody = document.getElementById('personnel-table-body');
-            if (!tbody) return;
-            document.getElementById('pers-count').textContent = toBnNum(personnel.length);
-
-            const sorted = [...personnel].sort((a, b) => String(a.brushNo).localeCompare(String(b.brushNo), undefined, { numeric: true }));
-            tbody.innerHTML = sorted.length === 0
-                ? `<tr><td colspan="11" class="py-8 text-center text-slate-400">কোনো জনবল রেকর্ড নেই</td></tr>`
-                : sorted.map((p, idx) => `
-                <tr class="hover:bg-slate-50">
-                    <td class="py-3 px-4 text-center text-slate-500 font-semibold">${toBnNum(idx + 1)}</td>
-                    <td class="py-3 px-4 font-bold text-slate-800">${toBnNum(p.brushNo)}</td>
-                    <td class="py-3 px-4 font-mono text-xs text-slate-700">${p.bp || '—'}</td>
-                    <td class="py-3 px-4 font-medium">${p.name}</td>
-                    <td class="py-3 px-4 text-slate-600">${p.rank}</td>
-                    <td class="py-3 px-4 text-slate-600">${p.branch || '—'}</td>
-                    <td class="py-3 px-4 text-slate-600">${p.mobile || '—'}</td>
-                    <td class="py-3 px-4 text-slate-600 text-xs">${p.email || '—'}</td>
-                    <td class="py-3 px-4 text-slate-600 text-xs font-medium">${p.joiningDate ? formatDateBn(p.joiningDate) : '—'}</td>
-                    <td class="py-3 px-4 text-[11px] text-slate-500">${p.auditBy ? `${p.auditBy} (${p.auditAt || ''})` : '—'}</td>
-                    <td class="py-3 px-4 text-right no-print">
-                        <div class="flex items-center justify-end gap-1.5">
-                            <button type="button" data-edit-pers="${p.id}" class="edit-pers-btn bg-teal-100 hover:bg-teal-200 text-teal-800 px-2.5 py-1 rounded-lg text-xs font-bold">ইডিট</button>
-                            ${p.rank === 'কনস্টেবল' ? (p.forcedLastAt
-                                ? `<button type="button" data-req-add="${p.brushNo}" class="req-add-btn bg-emerald-100 hover:bg-emerald-200 text-emerald-800 px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap">অফিস ডিউটি যুক্ত করুন</button>`
-                                : `<button type="button" data-req-remove="${p.brushNo}" class="req-remove-btn bg-amber-100 hover:bg-amber-200 text-amber-800 px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap">অফিস ডিউটি বাদ</button>`
-                            ) : ''}
-                            <button type="button" data-del-pers="${p.id}" class="del-pers-btn text-rose-600 hover:bg-rose-50 px-2.5 py-1 rounded-lg text-xs font-semibold">মুছুন</button>
-                        </div>
-                    </td>
-                </tr>`).join('');
-
-            tbody.querySelectorAll('.edit-pers-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const p = personnel.find(x => x.id === btn.getAttribute('data-edit-pers'));
-                    if (!p) return;
-                    document.getElementById('edit-pers-id').value = p.id;
-                    document.getElementById('edit-pers-bp').value = p.bp || '';
-                    document.getElementById('edit-pers-name').value = p.name || '';
-                    document.getElementById('edit-pers-brush').value = p.brushNo || '';
-                    document.getElementById('edit-pers-rank').value = p.rank || 'কনস্টেবল';
-                    document.getElementById('edit-pers-branch').value = p.branch || 'আরও-১ শাখা';
-                    document.getElementById('edit-pers-mobile').value = p.mobile || '';
-                    document.getElementById('edit-pers-email').value = p.email || '';
-                    document.getElementById('edit-pers-joining-date').value = p.joiningDate || todayISO;
-                    document.getElementById('edit-personnel-modal').classList.remove('hidden');
-                });
-            });
-
-            tbody.querySelectorAll('.req-remove-btn, .req-add-btn').forEach(btn => {
-                btn.addEventListener('click', async (e) => {
-                    e.stopPropagation();
-                    const isAdd = btn.classList.contains('req-add-btn');
-                    const brushNo = btn.getAttribute(isAdd ? 'data-req-add' : 'data-req-remove');
-                    const p = personnel.find(x => String(x.brushNo) === String(brushNo));
-                    if (!p) return;
-                    const reqObj = {
-                        id: 'req_' + Date.now(), type: isAdd ? 'add' : 'remove', brushNo: p.brushNo, bp: p.bp || '—',
-                        name: p.name, branch: p.branch || '—',
-                        requestedBy: currentUser ? `${currentUser.id} (${currentUser.name})` : 'Admin',
-                        time: getNowTimeStr()
-                    };
-                    await callSecureApi({ action: 'requestDutyAction', record: reqObj });
-                    dutyRequests.unshift(reqObj);
-                    renderAll();
-                    showToast('রিকুয়েস্ট পাঠানো হয়েছে');
-                });
-            });
-
-            tbody.querySelectorAll('.del-pers-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const id = btn.getAttribute('data-del-pers');
-                    const item = personnel.find(p => p.id === id);
-                    if (!item) return;
-                    showConfirmModal(`"${item.name}" (ব্রাশ: ${toBnNum(item.brushNo)})-কে জনবল তালিকা থেকে ডিলিট করতে চান?`, async () => {
-                        await callSecureApi({ action: 'deleteData', sheetName: 'Personnel', id });
-                        personnel = personnel.filter(p => p.id !== id);
-                        renderAll();
-                        showToast('জনবল ডিলিট হয়েছে');
-                    });
-                });
-            });
-        }
-
-        function renderStatementTab() {
-            const monthVal = document.getElementById('statement-month-picker')?.value || todayISO.slice(0, 7);
-            const thead = document.getElementById('statement-table-head');
-            const tbody = document.getElementById('statement-table-body');
-            if (!thead || !tbody) return;
-
-            const [y, m] = monthVal.split('-').map(Number);
-            const daysInMonth = new Date(y, m, 0).getDate();
-
-            let headHTML = `<tr class="bg-slate-50 border-b border-slate-200 text-slate-700 font-semibold">
-                <th class="py-2.5 px-2 text-center sticky left-0 bg-slate-50 border-r">ক্রম</th>
-                <th class="py-2.5 px-3 whitespace-nowrap">ব্রাশ / নাম</th>`;
-            for (let d = 1; d <= daysInMonth; d++) {
-                headHTML += `<th class="py-2.5 px-1.5 text-center border-l text-[11px]">${toBnNum(d)}</th>`;
-            }
-            headHTML += `<th class="py-2.5 px-2 text-center border-l text-emerald-700">মোট P</th>
-                         <th class="py-2.5 px-2 text-center border-l text-rose-700">মোট A</th></tr>`;
-            thead.innerHTML = headHTML;
-
-            tbody.innerHTML = personnel.map((p, idx) => {
-                let totalP = 0, totalA = 0;
-                let rowHTML = `<tr class="hover:bg-slate-50">
-                    <td class="py-2 px-2 text-center font-semibold text-slate-500 border-r">${toBnNum(idx + 1)}</td>
-                    <td class="py-2 px-3 whitespace-nowrap font-bold text-slate-800">${toBnNum(p.brushNo)} - ${p.name}</td>`;
-                for (let d = 1; d <= daysInMonth; d++) {
-                    const iso = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-                    const beforeJoin = p.joiningDate && iso < p.joiningDate;
-                    const afterMax = iso > maxPresentISO;
-                    const abs = getAbsenceForDate(p.brushNo, iso);
-                    if (beforeJoin || afterMax) {
-                        rowHTML += `<td class="py-2 px-1.5 text-center border-l text-slate-300">—</td>`;
-                    } else if (abs) {
-                        totalA++;
-                        rowHTML += `<td class="py-2 px-1.5 text-center border-l font-bold text-rose-600 bg-rose-50" title="${abs.reason}">A</td>`;
-                    } else {
-                        totalP++;
-                        rowHTML += `<td class="py-2 px-1.5 text-center border-l font-bold text-emerald-600">P</td>`;
-                    }
-                }
-                rowHTML += `<td class="py-2 px-2 text-center border-l font-bold text-emerald-700 bg-emerald-50/40">${toBnNum(totalP)}</td>
-                            <td class="py-2 px-2 text-center border-l font-bold text-rose-700 bg-rose-50/40">${toBnNum(totalA)}</td></tr>`;
-                return rowHTML;
-            }).join('');
-        }
-
-        function renderDevLogsTab() {
-            const liveCount = deviceLogs.filter(l => !l.endTime).length;
-            const uniqueIds = new Set(deviceLogs.map(l => l.userId)).size;
-            const liveEl = document.getElementById('live-connected-count');
-            const uniqEl = document.getElementById('unique-login-count');
-            if (liveEl) liveEl.textContent = toBnNum(liveCount);
-            if (uniqEl) uniqEl.textContent = toBnNum(uniqueIds);
-            const totDevEl = document.getElementById('total-device-logs');
-            const totActEl = document.getElementById('total-activity-logs');
-            if (totDevEl) totDevEl.textContent = toBnNum(deviceLogs.length);
-            if (totActEl) totActEl.textContent = toBnNum(activityLogs.length);
-
-            const reqBody = document.getElementById('duty-requests-body');
-            if (reqBody) {
-                const cntEl = document.getElementById('pending-req-count');
-                if (cntEl) cntEl.textContent = toBnNum(dutyRequests.length);
-                reqBody.innerHTML = dutyRequests.length === 0
-                    ? `<tr><td colspan="7" class="py-6 text-center text-slate-400">কোনো পেন্ডিং রিকুয়েস্ট নেই</td></tr>`
-                    : dutyRequests.map((r, idx) => {
-                        const isAdd = r.type === 'add';
-                        const typeBadge = isAdd
-                            ? `<span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full text-xs font-bold">ডিউটি যুক্ত করা</span>`
-                            : `<span class="bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full text-xs font-bold">ডিউটি বাদ</span>`;
-                        return `
-                        <tr class="hover:bg-slate-50">
-                            <td class="py-3 px-4 text-center text-slate-500 font-semibold">${toBnNum(idx + 1)}</td>
-                            <td class="py-3 px-4 font-bold text-slate-800">${r.name} <span class="text-xs text-teal-700">(ব্রাশ: ${toBnNum(r.brushNo)})</span></td>
-                            <td class="py-3 px-4">${typeBadge}</td>
-                            <td class="py-3 px-4 text-xs text-slate-600">${r.bp} • ${r.branch}</td>
-                            <td class="py-3 px-4 text-xs font-semibold text-slate-700">${r.requestedBy}</td>
-                            <td class="py-3 px-4 text-xs text-slate-500">${r.time}</td>
-                            <td class="py-3 px-4 text-right no-print">
-                                <div class="flex items-center justify-end gap-1.5">
-                                    <button data-approve-req="${r.id}" class="approve-req-btn bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1 rounded-lg text-xs font-bold">Approve</button>
-                                    <button data-reject-req="${r.id}" class="reject-req-btn bg-rose-100 hover:bg-rose-200 text-rose-700 px-2.5 py-1 rounded-lg text-xs font-semibold">বাতিল</button>
-                                </div>
-                            </td>
-                        </tr>`;
-                    }).join('');
-
-                reqBody.querySelectorAll('.approve-req-btn').forEach(btn => {
-                    btn.addEventListener('click', async () => {
-                        const id = btn.getAttribute('data-approve-req');
-                        await callSecureApi({ action: 'approveDutyAction', requestId: id });
-                        dutyRequests = dutyRequests.filter(x => x.id !== id);
-                        renderAll();
-                        showToast('রিকুয়েস্ট অনুমোদিত হয়েছে');
-                    });
-                });
-
-                reqBody.querySelectorAll('.reject-req-btn').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        const id = btn.getAttribute('data-reject-req');
-                        dutyRequests = dutyRequests.filter(x => x.id !== id);
-                        renderAll();
-                        showToast('রিকুয়েস্ট বাতিল করা হয়েছে');
-                    });
-                });
-            }
-
-            const histBody = document.getElementById('duty-history-body');
-            if (histBody) {
-                histBody.innerHTML = dutyHistory.length === 0
-                    ? `<tr><td colspan="6" class="py-6 text-center text-slate-400">এখনো কোনো বাদ বা যুক্ত করার ইতিহাস নেই</td></tr>`
-                    : dutyHistory.map((h, idx) => `
-                        <tr class="hover:bg-slate-50">
-                            <td class="py-3 px-4 text-center text-slate-500 font-semibold">${toBnNum(idx + 1)}</td>
-                            <td class="py-3 px-4 font-bold text-slate-800">${h.name} <span class="text-xs text-teal-700">(ব্রাশ: ${toBnNum(h.brushNo)})</span></td>
-                            <td class="py-3 px-4">${String(h.type).includes('যুক্ত') ? `<span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full text-xs font-bold">${h.type}</span>` : `<span class="bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full text-xs font-bold">${h.type}</span>`}</td>
-                            <td class="py-3 px-4 text-xs text-slate-700">${h.requestedBy}</td>
-                            <td class="py-3 px-4 text-xs font-semibold text-teal-700">${h.approvedBy}</td>
-                            <td class="py-3 px-4 text-xs text-slate-500">${h.time}</td>
-                        </tr>`).join('');
-            }
-
-            const devBody = document.getElementById('device-logs-body');
-            if (devBody) {
-                devBody.innerHTML = deviceLogs.length === 0
-                    ? `<tr><td colspan="8" class="py-6 text-center text-slate-400">কোনো ডিভাইস কানেকশন লগ নেই</td></tr>`
-                    : deviceLogs.map((l, idx) => `
-                        <tr class="hover:bg-slate-50">
-                            <td class="py-3 px-4 text-center text-slate-500 font-semibold">${toBnNum(idx + 1)}</td>
-                            <td class="py-3 px-4 font-bold text-slate-800">${l.userId}</td>
-                            <td class="py-3 px-4 text-slate-600">${l.device}</td>
-                            <td class="py-3 px-4 font-mono text-xs text-teal-700 font-bold">${l.ip || 'Unknown'}</td>
-                            <td class="py-3 px-4 text-xs">${l.locationUrl ? `<a href="${l.locationUrl}" target="_blank" class="text-teal-700 hover:underline font-mono">${l.location}</a>` : (l.location || 'Unknown')}</td>
-                            <td class="py-3 px-4 text-xs text-slate-600">${l.startTime}</td>
-                            <td class="py-3 px-4 text-xs text-slate-600">${l.endTime || 'চলমান'}</td>
-                            <td class="py-3 px-4">${l.endTime ? '<span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">বিচ্ছিন্ন</span>' : '<span class="text-xs bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full font-semibold">লাইভ</span>'}</td>
-                        </tr>`).join('');
-            }
-
-            const actBody = document.getElementById('activity-logs-body');
-            if (actBody) {
-                actBody.innerHTML = activityLogs.length === 0
-                    ? `<tr><td colspan="7" class="py-6 text-center text-slate-400">কোনো অ্যাক্টিভিটি লগ নেই</td></tr>`
-                    : activityLogs.map((l, idx) => {
-                        const isAlert = l.severity === 'CRITICAL' || String(l.action).includes('BLOCKED') || String(l.action).includes('ব্লকড');
-                        return `
-                        <tr class="${isAlert ? 'audit-alert-row' : 'hover:bg-slate-50'}">
-                            <td class="py-3 px-4 text-center font-semibold">${toBnNum(idx + 1)}</td>
-                            <td class="py-3 px-4 text-xs">${l.time}</td>
-                            <td class="py-3 px-4 font-bold">${l.actorId}</td>
-                            <td class="py-3 px-4"><span class="text-xs font-semibold px-2 py-0.5 rounded-full ${isAlert ? 'bg-rose-700 text-white' : 'bg-slate-100 text-slate-700'}">${l.action}</span></td>
-                            <td class="py-3 px-4">${l.detail}</td>
-                            <td class="py-3 px-4 text-xs">${l.device || 'Unknown'}</td>
-                            <td class="py-3 px-4 text-xs">${l.locationUrl ? `<a href="${l.locationUrl}" target="_blank" class="underline font-mono">${l.location}</a>` : (l.location || 'Unknown')}</td>
-                        </tr>`;
-                    }).join('');
-            }
-        }
-
-        function renderRecycleBinTab() {
-            const tbody = document.getElementById('recyclebin-body');
-            if (!tbody) return;
-
-            tbody.innerHTML = recycleBin.length === 0
-                ? `<tr><td colspan="6" class="py-8 text-center text-slate-400">রিসাইকেল বিন খালি</td></tr>`
-                : recycleBin.map((item, idx) => `
-                    <tr class="hover:bg-slate-50">
-                        <td class="py-3 px-4 text-center text-slate-500 font-semibold">${toBnNum(idx + 1)}</td>
-                        <td class="py-3 px-4 font-semibold text-rose-700">${item.type || item[1] || ''}</td>
-                        <td class="py-3 px-4 font-medium">${item.summary || item[2] || ''}</td>
-                        <td class="py-3 px-4 text-xs font-bold text-slate-700">${item.deletedBy || item[3] || ''}</td>
-                        <td class="py-3 px-4 text-xs text-slate-500">${item.deletedAt || item[4] || ''}</td>
-                        <td class="py-3 px-4 text-right no-print">
-                            <button data-restore-id="${item.id || item[0]}" class="restore-btn bg-teal-700 hover:bg-teal-800 text-white px-3 py-1 rounded-lg text-xs font-semibold">রিস্টোর</button>
-                        </td>
-                    </tr>`).join('');
-
-            tbody.querySelectorAll('.restore-btn').forEach(btn => {
-                btn.addEventListener('click', async () => {
-                    const id = btn.getAttribute('data-restore-id');
-                    await callSecureApi({ action: 'restoreRecycleBin', recycleId: id });
-                    await syncServerData();
-                    showToast('ডাটা রিস্টোর হয়েছে');
-                });
-            });
-        }
-
-        function renderUserPanel() {
-            if (!currentUser || String(currentUser.role).toLowerCase() !== 'user') return;
-            const p = personnel.find(x => String(x.brushNo) === String(currentUser.id)) || personnel[0];
-            const card = document.getElementById('user-profile-card');
-            if (p && card) {
-                const abs = getAbsenceForDate(p.brushNo, todayISO);
-                card.innerHTML = `
-                    <h2 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
-                        <i data-lucide="user" class="w-5 h-5 text-teal-600"></i>
-                        আমার তথ্য
-                    </h2>
-                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-4 text-sm">
-                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><div class="text-xs text-slate-500">ব্রাশ নাম্বার</div><div class="font-bold mt-0.5">${toBnNum(p.brushNo)}</div></div>
-                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><div class="text-xs text-slate-500">বিপি</div><div class="font-bold font-mono mt-0.5">${p.bp || '—'}</div></div>
-                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><div class="text-xs text-slate-500">নাম</div><div class="font-bold mt-0.5">${p.name}</div></div>
-                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><div class="text-xs text-slate-500">পদবি</div><div class="font-bold mt-0.5">${p.rank}</div></div>
-                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><div class="text-xs text-slate-500">শাখা</div><div class="font-bold mt-0.5">${p.branch || '—'}</div></div>
-                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><div class="text-xs text-slate-500">মোবাইল নম্বর</div><div class="font-bold mt-0.5">${p.mobile || '—'}</div></div>
-                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><div class="text-xs text-slate-500">আজকের অবস্থা</div><div class="mt-0.5">${abs ? getReasonBadgeHTML(abs.reason) : '<span class="text-emerald-700 font-bold">হাজির</span>'}</div></div>
-                    </div>`;
-            }
-
-            const monthVal = document.getElementById('user-month-picker')?.value || todayISO.slice(0, 7);
-            const monthDuties = duties.filter(d => d.date.startsWith(monthVal)).sort((a, b) => a.date.localeCompare(b.date));
-            const tbody = document.getElementById('user-monthly-duty-body');
-            if (tbody) {
-                tbody.innerHTML = monthDuties.length === 0
-                    ? `<tr><td colspan="8" class="py-8 text-center text-slate-400">এই মাসে কোনো ডিউটি পাওয়া যায়নি</td></tr>`
-                    : monthDuties.map((d, idx) => {
-                        const isMine = String(d.brushNo) === String(currentUser.id);
-                        const pInfo = personnel.find(x => String(x.brushNo) === String(d.brushNo));
-                        const bp = d.bp || (pInfo ? pInfo.bp : '') || '—';
-                        return `
-                            <tr class="${isMine ? 'bg-teal-50/70' : 'hover:bg-slate-50'}">
-                                <td class="py-3 px-4 text-center font-semibold text-slate-500">${toBnNum(idx + 1)}</td>
-                                <td class="py-3 px-4 font-semibold text-teal-700">${formatDateBn(d.date)}</td>
-                                <td class="py-3 px-4 font-bold text-slate-800">${toBnNum(d.brushNo)}</td>
-                                <td class="py-3 px-4 font-mono text-xs text-slate-700">${bp}</td>
-                                <td class="py-3 px-4 font-medium">${d.name} ${isMine ? '<span class="text-[10px] bg-teal-600 text-white px-1.5 py-0.5 rounded ml-1">আপনি</span>' : ''}</td>
-                                <td class="py-3 px-4 text-slate-600">${d.rank}</td>
-                                <td class="py-3 px-4 text-slate-600">${d.branch || '—'}</td>
-                                <td class="py-3 px-4 text-slate-600">${d.mobile || '—'}</td>
-                            </tr>`;
-                    }).join('');
-            }
-            lucide.createIcons();
-        }
-
-        // ==================== DUTY DATE PICKER MODAL ====================
-        function openDutyModal(brushNo) {
-            modalPerson = personnel.find(p => String(p.brushNo) === String(brushNo));
-            if (!modalPerson) return;
-            selectedDutyDate = null;
-            document.getElementById('modal-person-info').textContent = `${modalPerson.name} (${modalPerson.rank}) • ব্রাশ নং: ${toBnNum(modalPerson.brushNo)}`;
-            document.getElementById('selected-date-text').textContent = 'কোনটি নয়';
-            document.getElementById('confirm-duty-btn').disabled = true;
-            document.getElementById('modal-absence-warning').classList.add('hidden');
-            renderCalendar();
-            document.getElementById('duty-modal').classList.remove('hidden');
-        }
-
-        function updateModalAbsenceWarning(isoDate) {
-            const warnEl = document.getElementById('modal-absence-warning');
-            const warnText = document.getElementById('modal-absence-warning-text');
-            const confirmBtn = document.getElementById('confirm-duty-btn');
-            if (!warnEl || !warnText || !modalPerson || !isoDate) return;
-
-            const abs = getAbsenceForDate(modalPerson.brushNo, isoDate);
-            if (abs) {
-                warnText.textContent = `${formatDateBn(isoDate)} তারিখে এই সদস্য অনুপস্থিত (${abs.reason})। তাই এই তারিখে অফিস ডিউটি দেওয়া যাবে না।`;
-                warnEl.classList.remove('hidden');
-                confirmBtn.disabled = true;
-            } else {
-                warnEl.classList.add('hidden');
-                confirmBtn.disabled = false;
-            }
-            if (window.lucide) lucide.createIcons();
-        }
-
-        function renderCalendar() {
-            document.getElementById('cal-month-label').textContent = `${bnMonths[calMonth]} ${toBnNum(calYear)}`;
-            const firstDay = new Date(calYear, calMonth, 1).getDay();
-            const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
-            const grid = document.getElementById('cal-days-grid');
-
-            let html = '';
-            for (let i = 0; i < firstDay; i++) html += `<div></div>`;
-            for (let day = 1; day <= daysInMonth; day++) {
-                const iso = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-                const isBooked = duties.some(d => d.date === iso);
-                const isSelected = selectedDutyDate === iso;
-                const isAbsentOnDay = modalPerson ? Boolean(getAbsenceForDate(modalPerson.brushNo, iso)) : false;
-                html += `<button type="button" data-iso="${iso}" ${isBooked ? 'disabled' : ''}
-                    class="cal-day-btn py-2 rounded-xl text-sm font-semibold border transition
-                    ${isBooked ? 'bg-rose-50 text-rose-300 border-rose-100 line-through cursor-not-allowed'
-                    : isSelected ? 'bg-teal-700 text-white border-teal-700'
-                    : isAbsentOnDay ? 'bg-amber-50 hover:bg-amber-100 text-amber-800 border-amber-300'
-                    : 'bg-white hover:bg-teal-50 text-slate-700 border-slate-200'}">${toBnNum(day)}</button>`;
-            }
-            grid.innerHTML = html;
-            grid.querySelectorAll('.cal-day-btn:not([disabled])').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    selectedDutyDate = btn.getAttribute('data-iso');
-                    document.getElementById('selected-date-text').textContent = formatDateBn(selectedDutyDate);
-                    renderCalendar();
-                    updateModalAbsenceWarning(selectedDutyDate);
-                });
-            });
-        }
-
-        function renderAll() {
-            renderHomeTab();
-            renderBrushDatalist();
-            renderDistributionTab();
-            renderAttendanceTab();
-            renderDutyDbTab();
-            renderPersonnelTab();
-            renderStatementTab();
-            renderDevLogsTab();
-            renderRecycleBinTab();
-            renderUserPanel();
-            lucide.createIcons();
-        }
-
-        // ==================== INIT & EVENT LISTENERS ====================
-        document.addEventListener('DOMContentLoaded', () => {
-            bindBrowserAuditHooks();
-
-            document.getElementById('header-today-date').textContent = formatDateEn(todayISO);
-            document.getElementById('dist-ref-date').value = todayISO;
-            document.getElementById('att-view-date').value = todayISO;
-            document.getElementById('abs-start-date').value = todayISO;
-            document.getElementById('abs-end-date').value = todayISO;
-            document.getElementById('user-month-picker').value = todayISO.slice(0, 7);
-            document.getElementById('statement-month-picker').value = todayISO.slice(0, 7);
-
-            document.getElementById('renew-token-btn').addEventListener('click', async () => {
-                document.getElementById('disconnected-overlay').classList.add('hidden');
-                if (!verifiedCoords) {
-                    requestMandatoryLocation();
-                    return;
-                }
-                await initGuestToken();
-                startSessionTimer();
-                if (!currentUser) {
-                    document.getElementById('login-modal').classList.remove('hidden');
-                }
-                showToast('নতুন টোকেন ইস্যু হয়েছে');
-            });
-
-            document.getElementById('confirm-cancel-btn').addEventListener('click', () => {
-                document.getElementById('confirm-modal').classList.add('hidden');
-                confirmCallback = null;
-            });
-            document.getElementById('confirm-ok-btn').addEventListener('click', async () => {
-                document.getElementById('confirm-modal').classList.add('hidden');
-                if (typeof confirmCallback === 'function') {
-                    await confirmCallback();
-                    confirmCallback = null;
-                }
-            });
-
-            document.getElementById('brand-home-btn').addEventListener('click', () => switchTab('home'));
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
-            });
-
-            document.getElementById('home-prev-btn').addEventListener('click', () => {
-                if (homeDayOffset > -1) { homeDayOffset--; renderHomeTab(); }
-            });
-            document.getElementById('home-next-btn').addEventListener('click', () => {
-                if (homeDayOffset < 1) { homeDayOffset++; renderHomeTab(); }
-            });
-            document.getElementById('home-today-btn')?.addEventListener('click', () => {
-                homeDayOffset = 0; renderHomeTab();
-            });
-
-            document.getElementById('login-open-btn').addEventListener('click', () => {
-                if (!verifiedCoords) {
-                    showToast('আগে লোকেশন অনুমতি দিন!', 'error');
-                    requestMandatoryLocation();
-                    return;
-                }
-                document.getElementById('login-modal').classList.remove('hidden');
-            });
-            document.getElementById('close-login-modal').addEventListener('click', () => document.getElementById('login-modal').classList.add('hidden'));
-            const togglePassBtn = document.getElementById('toggle-login-password');
-            if (togglePassBtn) {
-                togglePassBtn.addEventListener('click', () => {
-                    const passInput = document.getElementById('login-password');
-                    const isHidden = passInput.type === 'password';
-                    passInput.type = isHidden ? 'text' : 'password';
-                    togglePassBtn.innerHTML = `<i data-lucide="${isHidden ? 'eye-off' : 'eye'}" class="w-4 h-4"></i>`;
-                    if (window.lucide) lucide.createIcons();
-                });
-            }
-            document.getElementById('logout-btn').addEventListener('click', async () => {
-                const openLog = deviceLogs.find(l => !l.endTime && currentUser && l.userId.startsWith(currentUser.id));
-                if (openLog) openLog.endTime = getNowTimeStr();
-                addActivityLog('লগআউট', `${currentUser ? currentUser.name : ''} লগআউট করেছেন`);
-                currentUser = null;
-                backendToken = null;
-                updateAuthUI();
-                await initGuestToken();
-                showToast('সফলভাবে লগআউট হয়েছে');
-            });
-
-            document.getElementById('login-form').addEventListener('submit', async (e) => {
-                e.preventDefault();
-                if (!verifiedCoords) {
-                    showToast('লোকেশন অনুমতি ছাড়া লগইন করা যাবে না!', 'error');
-                    requestMandatoryLocation();
-                    return;
-                }
-                const username = document.getElementById('login-id').value.trim();
-                const password = document.getElementById('login-password').value.trim();
-
-                const srvLogin = await callSecureApi({ action: 'login', username, password });
-                if (!srvLogin || !srvLogin.ok || !srvLogin.token) {
-                    showToast((srvLogin && srvLogin.message) || 'লগইন ব্যর্থ হয়েছে!', 'error');
-                    return;
-                }
-
-                backendToken = srvLogin.token;
-                tokenExpiresAt = Date.now() + (srvLogin.expiresIn || 300) * 1000;
-                currentUser = {
-                    id: srvLogin.username || username,
-                    role: String(srvLogin.role || 'USER').toLowerCase(),
-                    name: srvLogin.name || username
-                };
-
-                deviceLogs.unshift({
-                    id: 'dev_' + Date.now(),
-                    userId: `${currentUser.id} (${currentUser.name})`,
-                    device: getDeviceName(),
-                    ip: currentIpAddress,
-                    location: currentLocation,
-                    locationUrl: currentLocationUrl,
-                    startTime: getNowTimeStr(),
-                    endTime: null
-                });
-                document.getElementById('login-modal').classList.add('hidden');
-                e.target.reset();
-                updateAuthUI();
-                await syncServerData();
-                showToast(`স্বাগতম, ${currentUser.name}!`);
-            });
-
-            document.getElementById('abs-brush').addEventListener('input', (e) => {
-                const p = personnel.find(x => String(x.brushNo) === e.target.value.trim());
-                document.getElementById('abs-name').value = p ? p.name : '';
-                document.getElementById('abs-rank').value = p ? p.rank : '';
-            });
-
-            document.getElementById('abs-reason').addEventListener('change', (e) => {
-                const isOther = e.target.value === 'অন্যান্য';
-                document.getElementById('abs-other-wrapper').classList.toggle('hidden', !isOther);
-                document.getElementById('abs-other-reason').required = isOther;
-            });
-
-            document.getElementById('absence-form').addEventListener('submit', (e) => {
-                e.preventDefault();
-                const brushNo = document.getElementById('abs-brush').value.trim();
-                const name = document.getElementById('abs-name').value.trim();
-                const rank = document.getElementById('abs-rank').value.trim();
-                const startDate = document.getElementById('abs-start-date').value;
-                const endDate = document.getElementById('abs-end-date').value;
-                let reason = document.getElementById('abs-reason').value;
-                if (reason === 'অন্যান্য') reason = document.getElementById('abs-other-reason').value.trim();
-
-                if (!name) {
-                    showToast('সঠিক ব্রাশ নাম্বার দিন!', 'error');
-                    return;
-                }
-                const formEl = e.target;
-                showConfirmModal(`"${name}"-এর অনুপস্থিতির তথ্য (${reason}) সংরক্ষণ করতে চান?`, async () => {
-                    const p = personnel.find(x => String(x.brushNo) === brushNo);
-                    const newAbs = {
-                        id: 'a_' + Date.now(), brushNo, bp: p ? (p.bp || '') : '', name, rank,
-                        branch: p ? (p.branch || '') : '', mobile: p ? (p.mobile || '') : '',
-                        startDate, endDate, reason,
-                        auditBy: currentUser ? currentUser.id : 'Guest',
-                        auditAt: getNowTimeStr()
-                    };
-                    await callSecureApi({ action: 'addData', sheetName: 'Absences', record: newAbs });
-                    absences.push(newAbs);
-                    formEl.reset();
-                    document.getElementById('abs-other-wrapper').classList.add('hidden');
-                    document.getElementById('abs-start-date').value = todayISO;
-                    document.getElementById('abs-end-date').value = todayISO;
-                    renderAll();
-                    showToast('অনুপস্থিতির তথ্য সংরক্ষিত হয়েছে');
-                }, 'হ্যাঁ, সেইভ করুন', 'bg-teal-700 hover:bg-teal-800');
-            });
-
-            const persRankEl = document.getElementById('pers-rank');
-            const persBrushEl = document.getElementById('pers-brush');
-            const persBrushReqEl = document.getElementById('pers-brush-req');
-
-            function updateBrushRequiredState() {
-                const isMandatory = mandatoryBrushRanks.includes(persRankEl.value);
-                persBrushEl.required = isMandatory;
-                if (persBrushReqEl) persBrushReqEl.classList.toggle('hidden', !isMandatory);
-            }
-            persRankEl.addEventListener('change', updateBrushRequiredState);
-            updateBrushRequiredState();
-
-            document.getElementById('personnel-form').addEventListener('submit', (e) => {
-                e.preventDefault();
-                let brushNo = document.getElementById('pers-brush').value.trim();
-                const bp = document.getElementById('pers-bp').value.trim();
-                const name = document.getElementById('pers-name').value.trim();
-                const rank = document.getElementById('pers-rank').value.trim();
-                const branch = document.getElementById('pers-branch').value;
-                const mobile = document.getElementById('pers-mobile').value.trim();
-                const email = document.getElementById('pers-email').value.trim();
-                const joiningDate = document.getElementById('pers-joining-date').value;
-                const password = document.getElementById('pers-password').value.trim();
-
-                const isMandatory = mandatoryBrushRanks.includes(rank);
-                if (!brushNo && !isMandatory) brushNo = '—';
-                const formEl = e.target;
-                showConfirmModal(`নতুন সদস্য "${name}" (ব্রাশ: ${brushNo})-কে যুক্ত করতে চান?`, async () => {
-                    const newPerson = {
-                        id: 'p_' + Date.now(), brushNo, bp, name, rank, branch, mobile, email, joiningDate, password,
-                        role: 'user',
-                        auditBy: currentUser ? currentUser.id : 'Guest',
-                        auditAt: getNowTimeStr()
-                    };
-                    await callSecureApi({ action: 'addData', sheetName: 'Personnel', record: newPerson });
-                    personnel.push(newPerson);
-                    formEl.reset();
-                    updateBrushRequiredState();
-                    renderAll();
-                    showToast('নতুন জনবল যুক্ত হয়েছে');
-                }, 'হ্যাঁ, যুক্ত করুন', 'bg-teal-700 hover:bg-teal-800');
-            });
-
-            document.getElementById('close-edit-pers-modal').addEventListener('click', () => document.getElementById('edit-personnel-modal').classList.add('hidden'));
-            document.getElementById('cancel-edit-pers-btn').addEventListener('click', () => document.getElementById('edit-personnel-modal').classList.add('hidden'));
-            document.getElementById('edit-personnel-form').addEventListener('submit', (e) => {
-                e.preventDefault();
-                const id = document.getElementById('edit-pers-id').value;
-                const p = personnel.find(x => x.id === id);
-                if (!p) return;
-                showConfirmModal(`"${p.name}"-এর তথ্য আপডেট করতে চান?`, async () => {
-                    const updated = Object.assign({}, p, {
-                        brushNo: document.getElementById('edit-pers-brush').value.trim() || '—',
-                        rank: document.getElementById('edit-pers-rank').value,
-                        branch: document.getElementById('edit-pers-branch').value,
-                        mobile: document.getElementById('edit-pers-mobile').value.trim(),
-                        email: document.getElementById('edit-pers-email').value.trim(),
-                        joiningDate: document.getElementById('edit-pers-joining-date').value,
-                        auditBy: currentUser ? currentUser.id : 'Guest',
-                        auditAt: getNowTimeStr()
-                    });
-                    await callSecureApi({ action: 'editData', sheetName: 'Personnel', id, record: updated });
-                    Object.assign(p, updated);
-                    document.getElementById('edit-personnel-modal').classList.add('hidden');
-                    renderAll();
-                    showToast('জনবলের তথ্য আপডেট হয়েছে');
-                }, 'হ্যাঁ, আপডেট করুন', 'bg-teal-700 hover:bg-teal-800');
-            });
-
-            document.getElementById('dist-ref-date').addEventListener('change', renderDistributionTab);
-            document.getElementById('att-view-date').addEventListener('change', renderAttendanceTab);
-            document.getElementById('duty-search').addEventListener('input', renderDutyDbTab);
-            document.getElementById('user-month-picker').addEventListener('change', renderUserPanel);
-            document.getElementById('statement-month-picker').addEventListener('change', renderStatementTab);
-
-            document.getElementById('close-duty-modal').addEventListener('click', () => document.getElementById('duty-modal').classList.add('hidden'));
-            document.getElementById('cancel-duty-btn').addEventListener('click', () => document.getElementById('duty-modal').classList.add('hidden'));
-            document.getElementById('cal-prev-month').addEventListener('click', () => {
-                calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } renderCalendar();
-            });
-            document.getElementById('cal-next-month').addEventListener('click', () => {
-                calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } renderCalendar();
-            });
-            document.getElementById('confirm-duty-btn').addEventListener('click', () => {
-                if (!modalPerson || !selectedDutyDate) return;
-                if (getAbsenceForDate(modalPerson.brushNo, selectedDutyDate)) {
-                    showToast('এই তারিখে সদস্য অনুপস্থিত, ডিউটি দেওয়া যাবে না!', 'error');
-                    return;
-                }
-                showConfirmModal(`"${modalPerson.name}"-কে ${formatDateBn(selectedDutyDate)} তারিখে অফিস ডিউটিতে নিয়োজিত করতে চান?`, async () => {
-                    const newDuty = {
-                        id: 'd_' + Date.now(), date: selectedDutyDate, brushNo: modalPerson.brushNo,
-                        bp: modalPerson.bp || '', name: modalPerson.name, rank: modalPerson.rank,
-                        branch: modalPerson.branch || '', mobile: modalPerson.mobile || '',
-                        auditBy: currentUser ? currentUser.id : 'Guest',
-                        auditAt: getNowTimeStr()
-                    };
-                    await callSecureApi({ action: 'addData', sheetName: 'Duties', record: newDuty });
-                    duties.push(newDuty);
-                    document.getElementById('duty-modal').classList.add('hidden');
-                    renderAll();
-                    showToast('অফিস ডিউটি সফলভাবে নির্ধারিত হয়েছে');
-                }, 'হ্যাঁ, নিশ্চিত করুন', 'bg-teal-700 hover:bg-teal-800');
-            });
-
-            updateAuthUI();
-            startSessionTimer();
-
-            deviceLogs.unshift({
-                id: 'dev_v_' + Date.now(),
-                userId: 'Guest (রোল: ভিউয়ার)',
-                device: getDeviceName(),
-                ip: currentIpAddress,
-                location: currentLocation,
-                locationUrl: currentLocationUrl,
-                startTime: getNowTimeStr(),
-                endTime: null
-            });
-
-            document.getElementById('retry-location-btn')?.addEventListener('click', requestMandatoryLocation);
-            document.getElementById('fallback-ip-location-btn')?.addEventListener('click', useFallbackIpLocation);
-
-            requestMandatoryLocation();
-            fetchClientIP();
-            renderAll();
-        });
-    </script>
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    }
+
+    function handleLogout() {
+      currentUser = null;
+      sessionToken = '';
+      updateAuthUI();
+      showToast('লগআউট সম্পন্ন হয়েছে');
+      initGuestToken();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+
+      document.getElementById('login-open-btn').addEventListener('click', openLoginModal);
+      document.getElementById('login-close-btn').addEventListener('click', closeLoginModal);
+      document.getElementById('login-cancel-btn').addEventListener('click', closeLoginModal);
+      document.getElementById('login-form').addEventListener('submit', handleLoginSubmit);
+      document.getElementById('logout-btn').addEventListener('click', handleLogout);
+
+      document.getElementById('retry-gps-btn').addEventListener('click', requestMandatoryLocation);
+      document.getElementById('fallback-ip-location-btn').addEventListener('click', useFallbackIpLocation);
+      document.getElementById('recheck-location-btn').addEventListener('click', requestMandatoryLocation);
+      document.getElementById('refresh-home-btn').addEventListener('click', loadHomeDuties);
+
+      document.getElementById('renew-token-btn').addEventListener('click', async () => {
+        document.getElementById('disconnected-overlay').classList.add('hidden');
+        await initGuestToken();
+        if (!currentUser) openLoginModal();
+      });
+
+      document.getElementById('login-modal').addEventListener('click', e => {
+        if (e.target.id === 'login-modal') closeLoginModal();
+      });
+
+      requestMandatoryLocation();
+    });
+  </script>
 </body>
 </html>
