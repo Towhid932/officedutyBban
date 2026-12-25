@@ -243,7 +243,7 @@
                 <form id="absence-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1.5">ব্রাশ নাম্বার <span class="text-rose-500">*</span></label>
-                        <input type="text" id="abs-brush" list="brush-datalist" placeholder="যেমন: 101" required
+                        <input type="text" id="abs-brush" list="brush-datalist" placeholder="ব্রাশ নং লিখুন" required
                             class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white">
                         <datalist id="brush-datalist"></datalist>
                     </div>
@@ -420,12 +420,12 @@
                 <form id="personnel-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1.5">ব্রাশ নাম্বার <span id="pers-brush-req" class="text-rose-500">*</span></label>
-                        <input type="text" id="pers-brush" placeholder="যেমন: 111" required
+                        <input type="text" id="pers-brush" placeholder="ব্রাশ নং" required
                             class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1.5">বিপি নম্বর <span class="text-rose-500">*</span></label>
-                        <input type="text" id="pers-bp" placeholder="যেমন: BP123456" required
+                        <input type="text" id="pers-bp" placeholder="BP নম্বর" required
                             class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500">
                     </div>
                     <div>
@@ -467,7 +467,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1.5">মোবাইল নম্বর <span class="text-rose-500">*</span></label>
-                        <input type="text" id="pers-mobile" placeholder="017XXXXXXXX" required
+                        <input type="text" id="pers-mobile" placeholder="01XXXXXXXXX" required
                             class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500">
                     </div>
                     <div>
@@ -482,7 +482,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1.5">পাসওয়ার্ড <span class="text-rose-500">*</span></label>
-                        <input type="text" id="pers-password" placeholder="যেমন: 12345" required
+                        <input type="password" id="pers-password" placeholder="পাসওয়ার্ড নির্ধারণ করুন" required
                             class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500">
                     </div>
                     <div>
@@ -529,7 +529,7 @@
             </div>
         </section>
 
-        <!-- ==================== TAB 5A: MONTHLY STATEMENT (ADMIN & DEVLOPER) ==================== -->
+        <!-- ==================== TAB 5A: MONTHLY STATEMENT ==================== -->
         <section id="tab-statement" class="tab-content hidden space-y-5">
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
@@ -626,7 +626,7 @@
                 <div class="p-4 sm:p-5 border-b border-teal-200 bg-teal-50/50 flex items-center justify-between">
                     <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
                         <i data-lucide="file-text" class="w-5 h-5 text-teal-700"></i>
-                        অফিস ডিউটি বাদ ও যুক্ত করার ইতিহাস (শুধুমাত্র Devloper)
+                        অফিস ডিউটি বাদ ও যুক্ত করার ইতিহাস (শুধুমাত্র Developer)
                     </h3>
                 </div>
                 <div class="overflow-x-auto custom-scrollbar">
@@ -637,7 +637,7 @@
                                 <th class="py-3 px-4">কনস্টেবল (ব্রাশ নং)</th>
                                 <th class="py-3 px-4">ধরন</th>
                                 <th class="py-3 px-4">রিকুয়েস্টকারী</th>
-                                <th class="py-3 px-4">অনুমোদনকারী (Devloper)</th>
+                                <th class="py-3 px-4">অনুমোদনকারী (Developer)</th>
                                 <th class="py-3 px-4">সময়</th>
                             </tr>
                         </thead>
@@ -709,7 +709,7 @@
                 <div class="p-4 sm:p-5 border-b border-slate-200 flex items-center justify-between">
                     <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
                         <i data-lucide="trash-2" class="w-5 h-5 text-rose-600"></i>
-                        রিসাইকেল বিন ডাটা বেইজ (শুধুমাত্র Devloper — ডিলিট নিষিদ্ধ)
+                        রিসাইকেল বিন ডাটা বেইজ (শুধুমাত্র Developer — ডিলিট নিষিদ্ধ)
                     </h3>
                     <button type="button" onclick="exportTableToCSV('recyclebin-table', 'recycle_bin.csv')" class="no-print bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl">CSV</button>
                 </div>
@@ -776,7 +776,7 @@
                         <i data-lucide="lock" class="w-5 h-5"></i>
                         সিস্টেম লগইন
                     </h3>
-                    <p class="text-xs text-teal-100 mt-0.5">আপনার আইডি ও পাসওয়ার্ড দিয়ে প্রবেশ করুন</p>
+                    <p class="text-xs text-teal-100 mt-0.5">আপনার অনুমোদিত আইডি ও পাসওয়ার্ড দিয়ে প্রবেশ করুন</p>
                 </div>
                 <button id="close-login-modal" class="p-1.5 rounded-lg hover:bg-white/20 transition">
                     <i data-lucide="x" class="w-5 h-5"></i>
@@ -785,7 +785,7 @@
             <form id="login-form" class="p-6 space-y-4">
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1.5">আইডি / ব্রাশ নাম্বার</label>
-                    <input type="text" id="login-id" required placeholder="যেমন: BP0020238710 বা 101"
+                    <input type="text" id="login-id" required placeholder="আইডি বা ব্রাশ নাম্বার লিখুন"
                         class="w-full px-4 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500">
                 </div>
                 <div>
@@ -801,11 +801,6 @@
                 <button type="submit" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-bold py-2.5 rounded-xl text-sm shadow transition">
                     লগইন করুন
                 </button>
-                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-[11px] text-slate-600 space-y-1">
-                    <div><b>Admin:</b> ID <code>BP0020238710</code> | Pass <code>12345</code></div>
-                    <div><b>Devloper:</b> ID <code>BP9920229921</code> | Pass <code>t12345</code></div>
-                    <div><b>User (ফোর্স):</b> ID <code>101</code>–<code>105</code> | Pass <code>12345</code></div>
-                </div>
             </form>
         </div>
     </div>
@@ -872,10 +867,6 @@
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">যোগদানের তারিখ</label>
                     <input type="date" id="edit-pers-joining-date" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
-                </div>
-                <div class="sm:col-span-2">
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">পাসওয়ার্ড</label>
-                    <input type="text" id="edit-pers-password" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
                 </div>
                 <div class="sm:col-span-2 flex justify-end gap-2 pt-2">
                     <button type="button" id="cancel-edit-pers-btn" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold">বাতিল</button>
@@ -990,53 +981,25 @@
     </div>
 
     <script>
-        // ==================== CONFIG ====================
+        // ==================== CONFIG (NO CREDENTIALS / NO DRAFT DATA) ====================
         const APPS_SCRIPT_EMAIL_URL = "https://script.google.com/macros/s/AKfycby61g_mqi2hcihnA1VsUFEH8mHKAfNih6Z16WlMz6ztMw8v6Uk_JcayKhLlsTIHMZiE/exec";
-        const CLIENT_SIGN_KEY = "CHANGE_THIS_CLIENT_SIGN_KEY"; // Code.gs Script Properties-এর সাথে মিলিয়ে রাখুন
-
-        const specialUsers = [
-            { id: 'BP0020238710', password: '12345', role: 'admin', name: 'হাসনাত' },
-            { id: 'BP9920229921', password: 't12345', role: 'devloper', name: 'মোঃ তৌহিদুল ইসলাম' }
-        ];
+        const CLIENT_SIGN_KEY = window.APP_CLIENT_SIGN_KEY || "";
 
         const mandatoryBrushRanks = ['কনস্টেবল', 'নায়েক', 'এএসআই (সশস্ত্র)', 'এটিএসআই', 'এসআই (সশস্ত্র)'];
 
-        const defaultPersonnel = [
-            { id: 'p_1', brushNo: '101', bp: 'BP981001', name: 'মোঃ রফিকুল ইসলাম', rank: 'কনস্টেবল', branch: 'আরও-১ শাখা', mobile: '01711000101', email: 'rafiq101@mail.com', joiningDate: '2022-01-10', password: '12345', role: 'user', auditBy: 'সিস্টেম', auditAt: '' },
-            { id: 'p_2', brushNo: '102', bp: 'BP981002', name: 'মোঃ করিম উদ্দিন', rank: 'কনস্টেবল', branch: 'সার্ভিস শাখা', mobile: '01711000102', email: 'karim102@mail.com', joiningDate: '2022-03-15', password: '12345', role: 'user', auditBy: 'সিস্টেম', auditAt: '' },
-            { id: 'p_3', brushNo: '103', bp: 'BP981003', name: 'আব্দুর রহমান', rank: 'কনস্টেবল', branch: 'মাষ্টার রোল শাখা', mobile: '01711000103', email: 'rahman103@mail.com', joiningDate: '2021-11-05', password: '12345', role: 'user', auditBy: 'সিস্টেম', auditAt: '' },
-            { id: 'p_4', brushNo: '104', bp: 'BP981004', name: 'মোঃ সাদেক আলী', rank: 'নায়েক', branch: 'প্রসিডিং শাখা', mobile: '01711000104', email: 'sadek104@mail.com', joiningDate: '2020-07-20', password: '12345', role: 'user', auditBy: 'সিস্টেম', auditAt: '' },
-            { id: 'p_5', brushNo: '105', bp: 'BP981005', name: 'মোঃ জাহিদুল ইসলাম', rank: 'এএসআই (নিরস্ত্র)', branch: 'পিআইএমএস শাখা', mobile: '01711000105', email: 'zahid105@mail.com', joiningDate: '2019-09-12', password: '12345', role: 'user', auditBy: 'সিস্টেম', auditAt: '' }
-        ];
-
-        function loadData(key, fallback) {
-            try {
-                const raw = localStorage.getItem(key);
-                return raw ? JSON.parse(raw) : fallback;
-            } catch (e) {
-                return fallback;
-            }
-        }
-
-        function saveData(key, val) {
-            try {
-                localStorage.setItem(key, JSON.stringify(val));
-            } catch (e) {}
-        }
-
-        let personnel = loadData('od_personnel', defaultPersonnel);
-        let duties = loadData('od_duties', []);
-        let absences = loadData('od_absences', []);
-        let dutyRequests = loadData('od_duty_requests', []);
-        let dutyHistory = loadData('od_duty_history', []);
-        let deviceLogs = loadData('od_device_logs', []);
-        let activityLogs = loadData('od_activity_logs', []);
-        let recycleBin = loadData('od_recycle_bin', []);
-        let currentUser = loadData('od_current_user', null);
+        let personnel = [];
+        let duties = [];
+        let absences = [];
+        let dutyRequests = [];
+        let dutyHistory = [];
+        let deviceLogs = [];
+        let activityLogs = [];
+        let recycleBin = [];
+        let currentUser = null;
         let currentIpAddress = 'সংগ্রহ করা হচ্ছে...';
         let currentLocation = 'সংগ্রহ করা হচ্ছে...';
         let currentLocationUrl = '';
-        let verifiedCoords = null; // { lat, lng, accuracy }
+        let verifiedCoords = null;
         let backendToken = null;
         let tokenExpiresAt = 0;
 
@@ -1050,6 +1013,7 @@
         }
 
         async function hmacHex(message, key) {
+            if (!key) return '';
             const enc = new TextEncoder();
             const cryptoKey = await crypto.subtle.importKey('raw', enc.encode(key), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
             const sig = await crypto.subtle.sign('HMAC', cryptoKey, enc.encode(message));
@@ -1093,11 +1057,63 @@
             }
         }
 
+        async function syncServerData() {
+            if (!backendToken) return;
+            if (!currentUser) {
+                const res = await callSecureApi({ action: 'getHome' });
+                if (res && res.ok) {
+                    duties = Array.isArray(res.duties) ? res.duties : [];
+                    renderHomeTab();
+                }
+                return;
+            }
+            const role = String(currentUser.role || '').toLowerCase();
+            if (role === 'user') {
+                const res = await callSecureApi({ action: 'getUserData' });
+                if (res && res.ok) {
+                    duties = Array.isArray(res.duties) ? res.duties : [];
+                    if (res.profile) personnel = [res.profile];
+                    renderAll();
+                }
+                return;
+            }
+            const allRes = await callSecureApi({ action: 'getAllData' });
+            if (allRes && allRes.ok) {
+                personnel = Array.isArray(allRes.personnel) ? allRes.personnel : [];
+                duties = Array.isArray(allRes.duties) ? allRes.duties : [];
+                absences = Array.isArray(allRes.absences) ? allRes.absences : [];
+                dutyRequests = Array.isArray(allRes.dutyRequests) ? allRes.dutyRequests : [];
+                dutyHistory = Array.isArray(allRes.dutyHistory) ? allRes.dutyHistory : [];
+            }
+            if (role === 'devloper' || role === 'developer') {
+                const [rbRes, audRes] = await Promise.all([
+                    callSecureApi({ action: 'getRecycleBin' }),
+                    callSecureApi({ action: 'getAuditLogs' })
+                ]);
+                if (rbRes && rbRes.ok) recycleBin = Array.isArray(rbRes.items) ? rbRes.items : [];
+                if (audRes && audRes.ok && Array.isArray(audRes.logs)) {
+                    const rows = audRes.logs.slice(1);
+                    activityLogs = rows.map((r, i) => ({
+                        id: 'srv_aud_' + i,
+                        time: r[0] || '',
+                        actorId: `${r[2] || ''} (${r[3] || ''})`,
+                        action: r[1] || '',
+                        detail: r[6] || '',
+                        device: r[4] || '',
+                        location: r[5] || '',
+                        severity: r[7] || 'INFO'
+                    }));
+                }
+            }
+            renderAll();
+        }
+
         async function initGuestToken() {
             const res = await callSecureApi({ action: 'initGuest' });
             if (res && res.ok && res.token) {
                 backendToken = res.token;
                 tokenExpiresAt = Date.now() + (res.expiresIn || 120) * 1000;
+                await syncServerData();
             }
         }
 
@@ -1197,7 +1213,6 @@
             }
             if (deviceLogs.length > 0 && deviceLogs[0].ip === 'সংগ্রহ করা হচ্ছে...') {
                 deviceLogs[0].ip = currentIpAddress;
-                saveData('od_device_logs', deviceLogs);
                 renderDevLogsTab();
             }
         }
@@ -1224,12 +1239,10 @@
                     if (deviceLogs.length > 0 && (!deviceLogs[0].location || deviceLogs[0].location === 'সংগ্রহ করা হচ্ছে...')) {
                         deviceLogs[0].location = currentLocation;
                         deviceLogs[0].locationUrl = currentLocationUrl;
-                        saveData('od_device_logs', deviceLogs);
                     }
                     if (activityLogs.length > 0 && (!activityLogs[0].location || activityLogs[0].location === 'সংগ্রহ করা হচ্ছে...')) {
                         activityLogs[0].location = currentLocation;
                         activityLogs[0].locationUrl = currentLocationUrl;
-                        saveData('od_activity_logs', activityLogs);
                     }
                     initGuestToken();
                     renderDevLogsTab();
@@ -1269,7 +1282,6 @@
             if (deviceLogs.length > 0) {
                 deviceLogs[0].location = currentLocation;
                 deviceLogs[0].locationUrl = currentLocationUrl;
-                saveData('od_device_logs', deviceLogs);
             }
             if (overlay) overlay.classList.add('hidden');
             initGuestToken();
@@ -1277,26 +1289,7 @@
             showToast('IP লোকেশন ব্যবহার করে যুক্ত হয়েছে');
         }
 
-        function sendEmailViaAppsScript(logEntry) {
-            callSecureApi({ action: 'auditEvent', eventType: logEntry.action, details: logEntry.detail });
-        }
-
-        function getTargetEmailFromPayload(payload) {
-            if (!payload) return '';
-            if (payload.email) return payload.email;
-            if (payload.brushNo) {
-                const p = personnel.find(x => String(x.brushNo) === String(payload.brushNo));
-                if (p && p.email) return p.email;
-            }
-            if (payload.bp) {
-                const p = personnel.find(x => p.bp === payload.bp);
-                if (p && p.email) return p.email;
-            }
-            return '';
-        }
-
         function addActivityLog(action, detail, payload = null, severity = 'INFO') {
-            const targetEmail = getTargetEmailFromPayload(payload);
             const logEntry = {
                 id: 'act_' + Date.now() + Math.random().toString(36).slice(2, 5),
                 time: getNowTimeStr(),
@@ -1307,29 +1300,13 @@
                 ip: currentIpAddress,
                 device: getDeviceName(),
                 location: currentLocation,
-                locationUrl: currentLocationUrl,
-                targetEmail,
-                payload
+                locationUrl: currentLocationUrl
             };
             activityLogs.unshift(logEntry);
             if (activityLogs.length > 200) activityLogs.pop();
-            saveData('od_activity_logs', activityLogs);
-
             if (['এড', 'ইডিট', 'ডিলিট', 'রিস্টোর', 'Approve', 'রিকুয়েস্ট', 'ব্লকড'].includes(action)) {
-                sendEmailViaAppsScript(logEntry);
+                callSecureApi({ action: 'auditEvent', eventType: logEntry.action, details: logEntry.detail });
             }
-        }
-
-        function addToRecycleBin(type, summary, rawData) {
-            recycleBin.unshift({
-                id: 'rb_' + Date.now(),
-                type,
-                summary,
-                deletedBy: currentUser ? `${currentUser.id} (${currentUser.name})` : 'Guest',
-                deletedAt: getNowTimeStr(),
-                rawData
-            });
-            saveData('od_recycle_bin', recycleBin);
         }
 
         function exportTableToCSV(tableId, filename) {
@@ -1409,7 +1386,7 @@
 
         function startSessionTimer() {
             if (sessionTimerInterval) clearInterval(sessionTimerInterval);
-            let remaining = currentUser ? 300 : 120; // লগইন করলে ৫ মিনিট, Guest হলে ২ মিনিট
+            let remaining = currentUser ? 300 : 120;
             const display = document.getElementById('session-timer-display');
             if (display) display.textContent = `${remaining}s`;
 
@@ -1423,7 +1400,6 @@
                         document.getElementById('disconnected-overlay').classList.remove('hidden');
                     } else {
                         currentUser = null;
-                        localStorage.removeItem('od_current_user');
                         updateAuthUI();
                         document.getElementById('disconnected-overlay').classList.remove('hidden');
                         showToast('টোকেনের মেয়াদ (৫ মিনিট) শেষ! নতুন টোকেন ও লগইন প্রয়োজন।', 'error');
@@ -1455,13 +1431,14 @@
                 document.getElementById('auth-user-name').textContent = currentUser.name;
                 document.getElementById('auth-user-role').textContent = currentUser.role;
 
-                if (currentUser.role === 'admin') {
+                const role = String(currentUser.role || '').toLowerCase();
+                if (role === 'admin') {
                     document.querySelectorAll('.admin-only').forEach(el => el.classList.remove('hidden'));
                     switchTab('distribution');
-                } else if (currentUser.role === 'devloper') {
+                } else if (role === 'devloper' || role === 'developer') {
                     document.querySelectorAll('.admin-only, .dev-only').forEach(el => el.classList.remove('hidden'));
                     switchTab('devlogs');
-                } else if (currentUser.role === 'user') {
+                } else if (role === 'user') {
                     document.querySelectorAll('.user-only').forEach(el => el.classList.remove('hidden'));
                     switchTab('userpanel');
                 }
@@ -1570,32 +1547,34 @@
                 return String(a.brushNo).localeCompare(String(b.brushNo), undefined, { numeric: true });
             });
 
-            tbody.innerHTML = sorted.map((p, idx) => {
-                const lastDate = getLastDutyDate(p.brushNo);
-                const abs = getAbsenceForDate(p.brushNo, refDate);
-                const statusHTML = abs
-                    ? getReasonBadgeHTML(abs.reason)
-                    : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700 border border-emerald-200">হাজির</span>`;
+            tbody.innerHTML = sorted.length === 0
+                ? `<tr><td colspan="10" class="py-8 text-center text-slate-400">সার্ভার থেকে জনবল ডাটা পাওয়া যায়নি</td></tr>`
+                : sorted.map((p, idx) => {
+                    const lastDate = getLastDutyDate(p.brushNo);
+                    const abs = getAbsenceForDate(p.brushNo, refDate);
+                    const statusHTML = abs
+                        ? getReasonBadgeHTML(abs.reason)
+                        : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700 border border-emerald-200">হাজির</span>`;
 
-                return `
-                    <tr class="hover:bg-slate-50">
-                        <td class="py-3 px-4 text-center text-slate-500 font-semibold">${toBnNum(idx + 1)}</td>
-                        <td class="py-3 px-4 font-bold text-slate-800">${toBnNum(p.brushNo)}</td>
-                        <td class="py-3 px-4 font-mono text-xs text-slate-700">${p.bp || '—'}</td>
-                        <td class="py-3 px-4 font-medium">${p.name}</td>
-                        <td class="py-3 px-4 text-slate-600">${p.rank}</td>
-                        <td class="py-3 px-4 text-slate-600">${p.branch || '—'}</td>
-                        <td class="py-3 px-4 text-slate-600">${p.mobile || '—'}</td>
-                        <td class="py-3 px-4 font-semibold text-teal-700">${formatDateBn(lastDate)}</td>
-                        <td class="py-3 px-4">${statusHTML}</td>
-                        <td class="py-3 px-4 text-right no-print">
-                            <button data-duty-brush="${p.brushNo}"
-                                class="assign-duty-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-teal-700 hover:bg-teal-800 text-white shadow-sm">
-                                অফিস ডিউটি
-                            </button>
-                        </td>
-                    </tr>`;
-            }).join('');
+                    return `
+                        <tr class="hover:bg-slate-50">
+                            <td class="py-3 px-4 text-center text-slate-500 font-semibold">${toBnNum(idx + 1)}</td>
+                            <td class="py-3 px-4 font-bold text-slate-800">${toBnNum(p.brushNo)}</td>
+                            <td class="py-3 px-4 font-mono text-xs text-slate-700">${p.bp || '—'}</td>
+                            <td class="py-3 px-4 font-medium">${p.name}</td>
+                            <td class="py-3 px-4 text-slate-600">${p.rank}</td>
+                            <td class="py-3 px-4 text-slate-600">${p.branch || '—'}</td>
+                            <td class="py-3 px-4 text-slate-600">${p.mobile || '—'}</td>
+                            <td class="py-3 px-4 font-semibold text-teal-700">${formatDateBn(lastDate)}</td>
+                            <td class="py-3 px-4">${statusHTML}</td>
+                            <td class="py-3 px-4 text-right no-print">
+                                <button data-duty-brush="${p.brushNo}"
+                                    class="assign-duty-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-teal-700 hover:bg-teal-800 text-white shadow-sm">
+                                    অফিস ডিউটি
+                                </button>
+                            </td>
+                        </tr>`;
+                }).join('');
 
             tbody.querySelectorAll('.assign-duty-btn').forEach(btn => {
                 btn.addEventListener('click', () => openDutyModal(btn.getAttribute('data-duty-brush')));
@@ -1610,38 +1589,40 @@
             let presentCount = 0;
             let absentCount = 0;
 
-            tbody.innerHTML = personnel.map((p, idx) => {
-                const abs = getAbsenceForDate(p.brushNo, viewDate);
-                const beforeJoin = p.joiningDate && viewDate < p.joiningDate;
-                const afterMax = viewDate > maxPresentISO;
+            tbody.innerHTML = personnel.length === 0
+                ? `<tr><td colspan="9" class="py-8 text-center text-slate-400">কোনো জনবল ডাটা নেই</td></tr>`
+                : personnel.map((p, idx) => {
+                    const abs = getAbsenceForDate(p.brushNo, viewDate);
+                    const beforeJoin = p.joiningDate && viewDate < p.joiningDate;
+                    const afterMax = viewDate > maxPresentISO;
 
-                let statusHTML = '';
-                if (beforeJoin) {
-                    statusHTML = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-500">যোগদান করেনি</span>`;
-                } else if (afterMax) {
-                    statusHTML = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-400">আসন্ন</span>`;
-                } else if (abs) {
-                    absentCount++;
-                    statusHTML = getReasonBadgeHTML(abs.reason);
-                } else {
-                    presentCount++;
-                    statusHTML = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700 border border-emerald-200">হাজির</span>`;
-                }
-                const rangeText = abs ? `${formatDateBn(abs.startDate)} - ${formatDateBn(abs.endDate)}` : '—';
+                    let statusHTML = '';
+                    if (beforeJoin) {
+                        statusHTML = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-500">যোগদান করেনি</span>`;
+                    } else if (afterMax) {
+                        statusHTML = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-400">আসন্ন</span>`;
+                    } else if (abs) {
+                        absentCount++;
+                        statusHTML = getReasonBadgeHTML(abs.reason);
+                    } else {
+                        presentCount++;
+                        statusHTML = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700 border border-emerald-200">হাজির</span>`;
+                    }
+                    const rangeText = abs ? `${formatDateBn(abs.startDate)} - ${formatDateBn(abs.endDate)}` : '—';
 
-                return `
-                    <tr class="hover:bg-slate-50">
-                        <td class="py-3 px-4 text-center text-slate-500 font-semibold">${toBnNum(idx + 1)}</td>
-                        <td class="py-3 px-4 font-bold text-slate-800">${toBnNum(p.brushNo)}</td>
-                        <td class="py-3 px-4 font-mono text-xs text-slate-700">${p.bp || '—'}</td>
-                        <td class="py-3 px-4 font-medium">${p.name}</td>
-                        <td class="py-3 px-4 text-slate-600">${p.rank}</td>
-                        <td class="py-3 px-4 text-slate-600">${p.branch || '—'}</td>
-                        <td class="py-3 px-4 text-slate-600">${p.mobile || '—'}</td>
-                        <td class="py-3 px-4">${statusHTML}</td>
-                        <td class="py-3 px-4 text-xs text-slate-500">${rangeText}</td>
-                    </tr>`;
-            }).join('');
+                    return `
+                        <tr class="hover:bg-slate-50">
+                            <td class="py-3 px-4 text-center text-slate-500 font-semibold">${toBnNum(idx + 1)}</td>
+                            <td class="py-3 px-4 font-bold text-slate-800">${toBnNum(p.brushNo)}</td>
+                            <td class="py-3 px-4 font-mono text-xs text-slate-700">${p.bp || '—'}</td>
+                            <td class="py-3 px-4 font-medium">${p.name}</td>
+                            <td class="py-3 px-4 text-slate-600">${p.rank}</td>
+                            <td class="py-3 px-4 text-slate-600">${p.branch || '—'}</td>
+                            <td class="py-3 px-4 text-slate-600">${p.mobile || '—'}</td>
+                            <td class="py-3 px-4">${statusHTML}</td>
+                            <td class="py-3 px-4 text-xs text-slate-500">${rangeText}</td>
+                        </tr>`;
+                }).join('');
 
             document.getElementById('att-present-count').textContent = toBnNum(presentCount);
             document.getElementById('att-absent-count').textContent = toBnNum(absentCount);
@@ -1676,14 +1657,11 @@
                     const id = btn.getAttribute('data-del-abs');
                     const item = absences.find(a => a.id === id);
                     if (!item) return;
-                    showConfirmModal(`"${item.name}"-এর অনুপস্থিতির রেকর্ডটি ডিলিট করতে চান?`, () => {
-                        addToRecycleBin('অনুপস্থিতি', `${item.name} (${item.brushNo}) - ${item.reason}`, item);
-                        addActivityLog('ডিলিট', `অনুপস্থিতি রেকর্ড মুছেছেন: ${item.name} (${item.brushNo})`, item);
-                        callSecureApi({ action: 'deleteData', sheetName: 'Absences', id });
+                    showConfirmModal(`"${item.name}"-এর অনুপস্থিতির রেকর্ডটি ডিলিট করতে চান?`, async () => {
+                        await callSecureApi({ action: 'deleteData', sheetName: 'Absences', id });
                         absences = absences.filter(a => a.id !== id);
-                        saveData('od_absences', absences);
                         renderAll();
-                        showToast('রেকর্ড রিসাইকেল বিনে পাঠানো হয়েছে');
+                        showToast('রেকর্ড ডিলিট হয়েছে');
                     });
                 });
             });
@@ -1728,14 +1706,11 @@
                     const id = btn.getAttribute('data-del-duty');
                     const item = duties.find(d => d.id === id);
                     if (!item) return;
-                    showConfirmModal(`"${item.name}" (${formatDateBn(item.date)})-এর ডিউটি রেকর্ডটি ডিলিট করতে চান?`, () => {
-                        addToRecycleBin('ডিউটি', `${item.name} (${item.brushNo}) - ${item.date}`, item);
-                        addActivityLog('ডিলিট', `ডিউটি রেকর্ড মুছেছেন: ${item.name} (${item.date})`, item);
-                        callSecureApi({ action: 'deleteData', sheetName: 'Duties', id });
+                    showConfirmModal(`"${item.name}" (${formatDateBn(item.date)})-এর ডিউটি রেকর্ডটি ডিলিট করতে চান?`, async () => {
+                        await callSecureApi({ action: 'deleteData', sheetName: 'Duties', id });
                         duties = duties.filter(d => d.id !== id);
-                        saveData('od_duties', duties);
                         renderAll();
-                        showToast('ডিউটি রেকর্ড রিসাইকেল বিনে পাঠানো হয়েছে');
+                        showToast('ডিউটি রেকর্ড ডিলিট হয়েছে');
                     });
                 });
             });
@@ -1747,7 +1722,9 @@
             document.getElementById('pers-count').textContent = toBnNum(personnel.length);
 
             const sorted = [...personnel].sort((a, b) => String(a.brushNo).localeCompare(String(b.brushNo), undefined, { numeric: true }));
-            tbody.innerHTML = sorted.map((p, idx) => `
+            tbody.innerHTML = sorted.length === 0
+                ? `<tr><td colspan="11" class="py-8 text-center text-slate-400">কোনো জনবল রেকর্ড নেই</td></tr>`
+                : sorted.map((p, idx) => `
                 <tr class="hover:bg-slate-50">
                     <td class="py-3 px-4 text-center text-slate-500 font-semibold">${toBnNum(idx + 1)}</td>
                     <td class="py-3 px-4 font-bold text-slate-800">${toBnNum(p.brushNo)}</td>
@@ -1758,7 +1735,7 @@
                     <td class="py-3 px-4 text-slate-600">${p.mobile || '—'}</td>
                     <td class="py-3 px-4 text-slate-600 text-xs">${p.email || '—'}</td>
                     <td class="py-3 px-4 text-slate-600 text-xs font-medium">${p.joiningDate ? formatDateBn(p.joiningDate) : '—'}</td>
-                    <td class="py-3 px-4 text-[11px] text-slate-500">${p.auditBy ? `${p.auditBy} (${p.auditAt || ''})` : 'ডিফল্ট'}</td>
+                    <td class="py-3 px-4 text-[11px] text-slate-500">${p.auditBy ? `${p.auditBy} (${p.auditAt || ''})` : '—'}</td>
                     <td class="py-3 px-4 text-right no-print">
                         <div class="flex items-center justify-end gap-1.5">
                             <button type="button" data-edit-pers="${p.id}" class="edit-pers-btn bg-teal-100 hover:bg-teal-200 text-teal-800 px-2.5 py-1 rounded-lg text-xs font-bold">ইডিট</button>
@@ -1784,58 +1761,27 @@
                     document.getElementById('edit-pers-mobile').value = p.mobile || '';
                     document.getElementById('edit-pers-email').value = p.email || '';
                     document.getElementById('edit-pers-joining-date').value = p.joiningDate || todayISO;
-                    document.getElementById('edit-pers-password').value = p.password || '12345';
                     document.getElementById('edit-personnel-modal').classList.remove('hidden');
                 });
             });
 
-            tbody.querySelectorAll('.req-remove-btn').forEach(btn => {
-                btn.addEventListener('click', (e) => {
+            tbody.querySelectorAll('.req-remove-btn, .req-add-btn').forEach(btn => {
+                btn.addEventListener('click', async (e) => {
                     e.stopPropagation();
-                    const brushNo = btn.getAttribute('data-req-remove');
+                    const isAdd = btn.classList.contains('req-add-btn');
+                    const brushNo = btn.getAttribute(isAdd ? 'data-req-add' : 'data-req-remove');
                     const p = personnel.find(x => String(x.brushNo) === String(brushNo));
                     if (!p) return;
-                    if (dutyRequests.some(r => String(r.brushNo) === String(brushNo) && r.type !== 'add')) {
-                        showToast('এই কনস্টেবলের জন্য ইতিমধ্যে একটি বাদ দেওয়ার রিকুয়েস্ট পেন্ডিং আছে!', 'error');
-                        return;
-                    }
                     const reqObj = {
-                        id: 'req_' + Date.now(), type: 'remove', brushNo: p.brushNo, bp: p.bp || '—',
+                        id: 'req_' + Date.now(), type: isAdd ? 'add' : 'remove', brushNo: p.brushNo, bp: p.bp || '—',
                         name: p.name, branch: p.branch || '—',
                         requestedBy: currentUser ? `${currentUser.id} (${currentUser.name})` : 'Admin',
                         time: getNowTimeStr()
                     };
+                    await callSecureApi({ action: 'requestDutyAction', record: reqObj });
                     dutyRequests.unshift(reqObj);
-                    saveData('od_duty_requests', dutyRequests);
-                    addActivityLog('রিকুয়েস্ট', `অফিস ডিউটি বাদ দেওয়ার রিকুয়েস্ট: ${p.name} (${p.brushNo})`, reqObj);
-                    callSecureApi({ action: 'requestDutyAction', record: reqObj });
                     renderAll();
-                    showToast(`${p.name}-এর জন্য অফিস ডিউটি বাদ দেওয়ার রিকুয়েস্ট Devloper ID-তে পাঠানো হয়েছে`);
-                });
-            });
-
-            tbody.querySelectorAll('.req-add-btn').forEach(btn => {
-                btn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    const brushNo = btn.getAttribute('data-req-add');
-                    const p = personnel.find(x => String(x.brushNo) === String(brushNo));
-                    if (!p) return;
-                    if (dutyRequests.some(r => String(r.brushNo) === String(brushNo) && r.type === 'add')) {
-                        showToast('এই কনস্টেবলের জন্য ইতিমধ্যে একটি যুক্ত করার রিকুয়েস্ট পেন্ডিং আছে!', 'error');
-                        return;
-                    }
-                    const reqObj = {
-                        id: 'req_' + Date.now(), type: 'add', brushNo: p.brushNo, bp: p.bp || '—',
-                        name: p.name, branch: p.branch || '—',
-                        requestedBy: currentUser ? `${currentUser.id} (${currentUser.name})` : 'Admin',
-                        time: getNowTimeStr()
-                    };
-                    dutyRequests.unshift(reqObj);
-                    saveData('od_duty_requests', dutyRequests);
-                    addActivityLog('রিকুয়েস্ট', `অফিস ডিউটি যুক্ত করার রিকুয়েস্ট: ${p.name} (${p.brushNo})`, reqObj);
-                    callSecureApi({ action: 'requestDutyAction', record: reqObj });
-                    renderAll();
-                    showToast(`${p.name}-এর জন্য অফিস ডিউটি যুক্ত করার রিকুয়েস্ট Devloper ID-তে পাঠানো হয়েছে`);
+                    showToast('রিকুয়েস্ট পাঠানো হয়েছে');
                 });
             });
 
@@ -1844,14 +1790,11 @@
                     const id = btn.getAttribute('data-del-pers');
                     const item = personnel.find(p => p.id === id);
                     if (!item) return;
-                    showConfirmModal(`"${item.name}" (ব্রাশ: ${toBnNum(item.brushNo)})-কে জনবল তালিকা থেকে ডিলিট করতে চান?`, () => {
-                        addToRecycleBin('জনবল', `${item.name} (${item.brushNo})`, item);
-                        addActivityLog('ডিলিট', `জনবল মুছেছেন: ${item.name} (${item.brushNo})`, item);
-                        callSecureApi({ action: 'deleteData', sheetName: 'Personnel', id });
+                    showConfirmModal(`"${item.name}" (ব্রাশ: ${toBnNum(item.brushNo)})-কে জনবল তালিকা থেকে ডিলিট করতে চান?`, async () => {
+                        await callSecureApi({ action: 'deleteData', sheetName: 'Personnel', id });
                         personnel = personnel.filter(p => p.id !== id);
-                        saveData('od_personnel', personnel);
                         renderAll();
-                        showToast('জনবল রিসাইকেল বিনে পাঠানো হয়েছে');
+                        showToast('জনবল ডিলিট হয়েছে');
                     });
                 });
             });
@@ -1943,34 +1886,12 @@
                     }).join('');
 
                 reqBody.querySelectorAll('.approve-req-btn').forEach(btn => {
-                    btn.addEventListener('click', () => {
+                    btn.addEventListener('click', async () => {
                         const id = btn.getAttribute('data-approve-req');
-                        const req = dutyRequests.find(x => x.id === id);
-                        if (!req) return;
-                        const p = personnel.find(x => String(x.brushNo) === String(req.brushNo));
-                        const isAdd = req.type === 'add';
-                        if (p) {
-                            if (isAdd) delete p.forcedLastAt;
-                            else p.forcedLastAt = '9999-' + Date.now();
-                            saveData('od_personnel', personnel);
-                        }
-                        const histObj = {
-                            id: 'hist_' + Date.now(), brushNo: req.brushNo, name: req.name,
-                            type: isAdd ? 'যুক্ত করা হয়েছে' : 'বাদ দেওয়া হয়েছে',
-                            requestedBy: req.requestedBy,
-                            approvedBy: currentUser ? `${currentUser.id} (${currentUser.name})` : 'Devloper',
-                            time: getNowTimeStr()
-                        };
-                        dutyHistory.unshift(histObj);
-                        saveData('od_duty_history', dutyHistory);
+                        await callSecureApi({ action: 'approveDutyAction', requestId: id });
                         dutyRequests = dutyRequests.filter(x => x.id !== id);
-                        saveData('od_duty_requests', dutyRequests);
-                        addActivityLog('Approve', isAdd
-                            ? `অফিস ডিউটি যুক্ত অনুমোদন: ${req.name} (${req.brushNo})`
-                            : `অফিস ডিউটি বাদ অনুমোদন: ${req.name} (${req.brushNo})`, histObj);
-                        callSecureApi({ action: 'approveDutyAction', requestId: id });
                         renderAll();
-                        showToast(isAdd ? `${req.name}-কে যুক্ত করা হয়েছে` : `${req.name}-কে নিচে পাঠানো হয়েছে`);
+                        showToast('রিকুয়েস্ট অনুমোদিত হয়েছে');
                     });
                 });
 
@@ -1978,7 +1899,6 @@
                     btn.addEventListener('click', () => {
                         const id = btn.getAttribute('data-reject-req');
                         dutyRequests = dutyRequests.filter(x => x.id !== id);
-                        saveData('od_duty_requests', dutyRequests);
                         renderAll();
                         showToast('রিকুয়েস্ট বাতিল করা হয়েছে');
                     });
@@ -1993,7 +1913,7 @@
                         <tr class="hover:bg-slate-50">
                             <td class="py-3 px-4 text-center text-slate-500 font-semibold">${toBnNum(idx + 1)}</td>
                             <td class="py-3 px-4 font-bold text-slate-800">${h.name} <span class="text-xs text-teal-700">(ব্রাশ: ${toBnNum(h.brushNo)})</span></td>
-                            <td class="py-3 px-4">${h.type.includes('যুক্ত') ? `<span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full text-xs font-bold">${h.type}</span>` : `<span class="bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full text-xs font-bold">${h.type}</span>`}</td>
+                            <td class="py-3 px-4">${String(h.type).includes('যুক্ত') ? `<span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full text-xs font-bold">${h.type}</span>` : `<span class="bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full text-xs font-bold">${h.type}</span>`}</td>
                             <td class="py-3 px-4 text-xs text-slate-700">${h.requestedBy}</td>
                             <td class="py-3 px-4 text-xs font-semibold text-teal-700">${h.approvedBy}</td>
                             <td class="py-3 px-4 text-xs text-slate-500">${h.time}</td>
@@ -2022,7 +1942,7 @@
                 actBody.innerHTML = activityLogs.length === 0
                     ? `<tr><td colspan="7" class="py-6 text-center text-slate-400">কোনো অ্যাক্টিভিটি লগ নেই</td></tr>`
                     : activityLogs.map((l, idx) => {
-                        const isAlert = l.severity === 'CRITICAL' || String(l.action).includes('ব্লকড');
+                        const isAlert = l.severity === 'CRITICAL' || String(l.action).includes('BLOCKED') || String(l.action).includes('ব্লকড');
                         return `
                         <tr class="${isAlert ? 'audit-alert-row' : 'hover:bg-slate-50'}">
                             <td class="py-3 px-4 text-center font-semibold">${toBnNum(idx + 1)}</td>
@@ -2046,36 +1966,28 @@
                 : recycleBin.map((item, idx) => `
                     <tr class="hover:bg-slate-50">
                         <td class="py-3 px-4 text-center text-slate-500 font-semibold">${toBnNum(idx + 1)}</td>
-                        <td class="py-3 px-4 font-semibold text-rose-700">${item.type}</td>
-                        <td class="py-3 px-4 font-medium">${item.summary}</td>
-                        <td class="py-3 px-4 text-xs font-bold text-slate-700">${item.deletedBy}</td>
-                        <td class="py-3 px-4 text-xs text-slate-500">${item.deletedAt}</td>
+                        <td class="py-3 px-4 font-semibold text-rose-700">${item.type || item[1] || ''}</td>
+                        <td class="py-3 px-4 font-medium">${item.summary || item[2] || ''}</td>
+                        <td class="py-3 px-4 text-xs font-bold text-slate-700">${item.deletedBy || item[3] || ''}</td>
+                        <td class="py-3 px-4 text-xs text-slate-500">${item.deletedAt || item[4] || ''}</td>
                         <td class="py-3 px-4 text-right no-print">
-                            <button data-restore-id="${item.id}" class="restore-btn bg-teal-700 hover:bg-teal-800 text-white px-3 py-1 rounded-lg text-xs font-semibold">রিস্টোর</button>
+                            <button data-restore-id="${item.id || item[0]}" class="restore-btn bg-teal-700 hover:bg-teal-800 text-white px-3 py-1 rounded-lg text-xs font-semibold">রিস্টোর</button>
                         </td>
                     </tr>`).join('');
 
             tbody.querySelectorAll('.restore-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
+                btn.addEventListener('click', async () => {
                     const id = btn.getAttribute('data-restore-id');
-                    const item = recycleBin.find(r => r.id === id);
-                    if (!item) return;
-                    if (item.type === 'জনবল') { personnel.push(item.rawData); saveData('od_personnel', personnel); }
-                    if (item.type === 'ডিউটি') { duties.push(item.rawData); saveData('od_duties', duties); }
-                    if (item.type === 'অনুপস্থিতি') { absences.push(item.rawData); saveData('od_absences', absences); }
-                    recycleBin = recycleBin.filter(r => r.id !== id);
-                    saveData('od_recycle_bin', recycleBin);
-                    addActivityLog('রিস্টোর', `${item.type} রিস্টোর করেছেন: ${item.summary}`, item.rawData);
-                    callSecureApi({ action: 'restoreRecycleBin', recycleId: id });
-                    renderAll();
-                    showToast('ডাটা সফলভাবে রিস্টোর হয়েছে');
+                    await callSecureApi({ action: 'restoreRecycleBin', recycleId: id });
+                    await syncServerData();
+                    showToast('ডাটা রিস্টোর হয়েছে');
                 });
             });
         }
 
         function renderUserPanel() {
-            if (!currentUser || currentUser.role !== 'user') return;
-            const p = personnel.find(x => String(x.brushNo) === String(currentUser.id));
+            if (!currentUser || String(currentUser.role).toLowerCase() !== 'user') return;
+            const p = personnel.find(x => String(x.brushNo) === String(currentUser.id)) || personnel[0];
             const card = document.getElementById('user-profile-card');
             if (p && card) {
                 const abs = getAbsenceForDate(p.brushNo, todayISO);
@@ -2223,28 +2135,23 @@
                 showToast('নতুন টোকেন ইস্যু হয়েছে');
             });
 
-            // Confirm Modal
             document.getElementById('confirm-cancel-btn').addEventListener('click', () => {
                 document.getElementById('confirm-modal').classList.add('hidden');
                 confirmCallback = null;
             });
-            document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+            document.getElementById('confirm-ok-btn').addEventListener('click', async () => {
                 document.getElementById('confirm-modal').classList.add('hidden');
                 if (typeof confirmCallback === 'function') {
-                    confirmCallback();
+                    await confirmCallback();
                     confirmCallback = null;
                 }
             });
 
-            // Brand click -> Home
             document.getElementById('brand-home-btn').addEventListener('click', () => switchTab('home'));
-
-            // Tabs
             document.querySelectorAll('.tab-btn').forEach(btn => {
                 btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
             });
 
-            // Home Previous / Today / Next
             document.getElementById('home-prev-btn').addEventListener('click', () => {
                 if (homeDayOffset > -1) { homeDayOffset--; renderHomeTab(); }
             });
@@ -2255,7 +2162,6 @@
                 homeDayOffset = 0; renderHomeTab();
             });
 
-            // Auth Modals
             document.getElementById('login-open-btn').addEventListener('click', () => {
                 if (!verifiedCoords) {
                     showToast('আগে লোকেশন অনুমতি দিন!', 'error');
@@ -2275,18 +2181,14 @@
                     if (window.lucide) lucide.createIcons();
                 });
             }
-            document.getElementById('logout-btn').addEventListener('click', () => {
+            document.getElementById('logout-btn').addEventListener('click', async () => {
                 const openLog = deviceLogs.find(l => !l.endTime && currentUser && l.userId.startsWith(currentUser.id));
-                if (openLog) {
-                    openLog.endTime = getNowTimeStr();
-                    saveData('od_device_logs', deviceLogs);
-                }
+                if (openLog) openLog.endTime = getNowTimeStr();
                 addActivityLog('লগআউট', `${currentUser ? currentUser.name : ''} লগআউট করেছেন`);
                 currentUser = null;
                 backendToken = null;
-                localStorage.removeItem('od_current_user');
                 updateAuthUI();
-                initGuestToken();
+                await initGuestToken();
                 showToast('সফলভাবে লগআউট হয়েছে');
             });
 
@@ -2297,54 +2199,23 @@
                     requestMandatoryLocation();
                     return;
                 }
-                const id = document.getElementById('login-id').value.trim();
-                const pass = document.getElementById('login-password').value.trim();
+                const username = document.getElementById('login-id').value.trim();
+                const password = document.getElementById('login-password').value.trim();
 
-                const failKey = `od_fail_login_${currentIpAddress}`;
-                const nowMs = Date.now();
-                let failState = loadData(failKey, { count: 0, start: nowMs });
-                if (nowMs - failState.start > 60000) failState = { count: 0, start: nowMs };
-                if (failState.blockedUntil && nowMs < failState.blockedUntil) {
-                    addActivityLog('ব্লকড', `১ মিনিটে ৫ ভুল পাসওয়ার্ডের কারণে ব্লকড IP (${currentIpAddress}) থেকে লগইন চেষ্টা`, null, 'CRITICAL');
-                    showToast('১ মিনিটে ৫ বার ভুল পাসওয়ার্ড দেওয়ায় ব্লক করা হয়েছে!', 'error');
-                    renderDevLogsTab();
+                const srvLogin = await callSecureApi({ action: 'login', username, password });
+                if (!srvLogin || !srvLogin.ok || !srvLogin.token) {
+                    showToast((srvLogin && srvLogin.message) || 'লগইন ব্যর্থ হয়েছে!', 'error');
                     return;
                 }
 
-                const special = specialUsers.find(u => u.id === id && u.password === pass);
-                if (special) {
-                    currentUser = { id: special.id, role: special.role, name: special.name };
-                } else {
-                    const pers = personnel.find(p => String(p.brushNo) === id || p.bp === id);
-                    const userPass = pers ? (pers.password || '12345') : '';
-                    if (pers && pass === userPass) {
-                        currentUser = { id: pers.brushNo, role: 'user', name: pers.name };
-                    } else {
-                        failState.count += 1;
-                        if (failState.count >= 5) {
-                            failState.blockedUntil = nowMs + 900000;
-                            saveData(failKey, failState);
-                            addActivityLog('ব্লকড', `IP ${currentIpAddress} থেকে ১ মিনিটে ৫ বার ভুল পাসওয়ার্ড — ব্লকড!`, null, 'CRITICAL');
-                            showToast('১ মিনিটে ৫ বার ভুল পাসওয়ার্ড! লগইন ব্লক করা হয়েছে।', 'error');
-                        } else {
-                            saveData(failKey, failState);
-                            addActivityLog('লগইন ব্যর্থ', `ভুল পাসওয়ার্ড (${failState.count}/5) আইডি: ${id}`, null, 'WARN');
-                            showToast('আইডি বা পাসওয়ার্ড ভুল হয়েছে!', 'error');
-                        }
-                        callSecureApi({ action: 'login', username: id, password: pass });
-                        renderDevLogsTab();
-                        return;
-                    }
-                }
+                backendToken = srvLogin.token;
+                tokenExpiresAt = Date.now() + (srvLogin.expiresIn || 300) * 1000;
+                currentUser = {
+                    id: srvLogin.username || username,
+                    role: String(srvLogin.role || 'USER').toLowerCase(),
+                    name: srvLogin.name || username
+                };
 
-                localStorage.removeItem(failKey);
-                const srvLogin = await callSecureApi({ action: 'login', username: id, password: pass });
-                if (srvLogin && srvLogin.ok && srvLogin.token) {
-                    backendToken = srvLogin.token;
-                    tokenExpiresAt = Date.now() + (srvLogin.expiresIn || 300) * 1000;
-                }
-
-                localStorage.setItem('od_current_user', JSON.stringify(currentUser));
                 deviceLogs.unshift({
                     id: 'dev_' + Date.now(),
                     userId: `${currentUser.id} (${currentUser.name})`,
@@ -2355,15 +2226,13 @@
                     startTime: getNowTimeStr(),
                     endTime: null
                 });
-                saveData('od_device_logs', deviceLogs);
-                addActivityLog('লগইন', `${currentUser.name} (${currentUser.role}) লগইন করেছেন`);
                 document.getElementById('login-modal').classList.add('hidden');
                 e.target.reset();
                 updateAuthUI();
+                await syncServerData();
                 showToast(`স্বাগতম, ${currentUser.name}!`);
             });
 
-            // Absence auto-fill
             document.getElementById('abs-brush').addEventListener('input', (e) => {
                 const p = personnel.find(x => String(x.brushNo) === e.target.value.trim());
                 document.getElementById('abs-name').value = p ? p.name : '';
@@ -2391,7 +2260,7 @@
                     return;
                 }
                 const formEl = e.target;
-                showConfirmModal(`"${name}"-এর অনুপস্থিতির তথ্য (${reason}) সংরক্ষণ করতে চান?`, () => {
+                showConfirmModal(`"${name}"-এর অনুপস্থিতির তথ্য (${reason}) সংরক্ষণ করতে চান?`, async () => {
                     const p = personnel.find(x => String(x.brushNo) === brushNo);
                     const newAbs = {
                         id: 'a_' + Date.now(), brushNo, bp: p ? (p.bp || '') : '', name, rank,
@@ -2400,10 +2269,8 @@
                         auditBy: currentUser ? currentUser.id : 'Guest',
                         auditAt: getNowTimeStr()
                     };
+                    await callSecureApi({ action: 'addData', sheetName: 'Absences', record: newAbs });
                     absences.push(newAbs);
-                    saveData('od_absences', absences);
-                    addActivityLog('এড', `অনুপস্থিতি এন্ট্রি: ${name} (${reason})`, newAbs);
-                    callSecureApi({ action: 'addData', sheetName: 'Absences', record: newAbs });
                     formEl.reset();
                     document.getElementById('abs-other-wrapper').classList.add('hidden');
                     document.getElementById('abs-start-date').value = todayISO;
@@ -2413,7 +2280,6 @@
                 }, 'হ্যাঁ, সেইভ করুন', 'bg-teal-700 hover:bg-teal-800');
             });
 
-            // Personnel add
             const persRankEl = document.getElementById('pers-rank');
             const persBrushEl = document.getElementById('pers-brush');
             const persBrushReqEl = document.getElementById('pers-brush-req');
@@ -2440,22 +2306,16 @@
 
                 const isMandatory = mandatoryBrushRanks.includes(rank);
                 if (!brushNo && !isMandatory) brushNo = '—';
-                if (isMandatory && brushNo !== '—' && personnel.some(p => String(p.brushNo) === brushNo)) {
-                    showToast('এই ব্রাশ নাম্বারটি ইতিমধ্যে তালিকায় আছে!', 'error');
-                    return;
-                }
                 const formEl = e.target;
-                showConfirmModal(`নতুন সদস্য "${name}" (ব্রাশ: ${brushNo})-কে যুক্ত করতে চান?`, () => {
+                showConfirmModal(`নতুন সদস্য "${name}" (ব্রাশ: ${brushNo})-কে যুক্ত করতে চান?`, async () => {
                     const newPerson = {
                         id: 'p_' + Date.now(), brushNo, bp, name, rank, branch, mobile, email, joiningDate, password,
                         role: 'user',
                         auditBy: currentUser ? currentUser.id : 'Guest',
                         auditAt: getNowTimeStr()
                     };
+                    await callSecureApi({ action: 'addData', sheetName: 'Personnel', record: newPerson });
                     personnel.push(newPerson);
-                    saveData('od_personnel', personnel);
-                    addActivityLog('এড', `নতুন জনবল যুক্ত: ${name} (${brushNo})`, newPerson);
-                    callSecureApi({ action: 'addData', sheetName: 'Personnel', record: newPerson });
                     formEl.reset();
                     updateBrushRequiredState();
                     renderAll();
@@ -2463,7 +2323,6 @@
                 }, 'হ্যাঁ, যুক্ত করুন', 'bg-teal-700 hover:bg-teal-800');
             });
 
-            // Edit Personnel Modal
             document.getElementById('close-edit-pers-modal').addEventListener('click', () => document.getElementById('edit-personnel-modal').classList.add('hidden'));
             document.getElementById('cancel-edit-pers-btn').addEventListener('click', () => document.getElementById('edit-personnel-modal').classList.add('hidden'));
             document.getElementById('edit-personnel-form').addEventListener('submit', (e) => {
@@ -2471,33 +2330,31 @@
                 const id = document.getElementById('edit-pers-id').value;
                 const p = personnel.find(x => x.id === id);
                 if (!p) return;
-                showConfirmModal(`"${p.name}"-এর তথ্য আপডেট করতে চান?`, () => {
-                    p.brushNo = document.getElementById('edit-pers-brush').value.trim() || '—';
-                    p.rank = document.getElementById('edit-pers-rank').value;
-                    p.branch = document.getElementById('edit-pers-branch').value;
-                    p.mobile = document.getElementById('edit-pers-mobile').value.trim();
-                    p.email = document.getElementById('edit-pers-email').value.trim();
-                    p.joiningDate = document.getElementById('edit-pers-joining-date').value;
-                    p.password = document.getElementById('edit-pers-password').value.trim() || '12345';
-                    p.auditBy = currentUser ? currentUser.id : 'Guest';
-                    p.auditAt = getNowTimeStr();
-                    saveData('od_personnel', personnel);
-                    addActivityLog('ইডিট', `জনবলের তথ্য আপডেট: ${p.name} (${p.brushNo})`, p);
-                    callSecureApi({ action: 'editData', sheetName: 'Personnel', id, record: p });
+                showConfirmModal(`"${p.name}"-এর তথ্য আপডেট করতে চান?`, async () => {
+                    const updated = Object.assign({}, p, {
+                        brushNo: document.getElementById('edit-pers-brush').value.trim() || '—',
+                        rank: document.getElementById('edit-pers-rank').value,
+                        branch: document.getElementById('edit-pers-branch').value,
+                        mobile: document.getElementById('edit-pers-mobile').value.trim(),
+                        email: document.getElementById('edit-pers-email').value.trim(),
+                        joiningDate: document.getElementById('edit-pers-joining-date').value,
+                        auditBy: currentUser ? currentUser.id : 'Guest',
+                        auditAt: getNowTimeStr()
+                    });
+                    await callSecureApi({ action: 'editData', sheetName: 'Personnel', id, record: updated });
+                    Object.assign(p, updated);
                     document.getElementById('edit-personnel-modal').classList.add('hidden');
                     renderAll();
                     showToast('জনবলের তথ্য আপডেট হয়েছে');
                 }, 'হ্যাঁ, আপডেট করুন', 'bg-teal-700 hover:bg-teal-800');
             });
 
-            // Filters & Pickers
             document.getElementById('dist-ref-date').addEventListener('change', renderDistributionTab);
             document.getElementById('att-view-date').addEventListener('change', renderAttendanceTab);
             document.getElementById('duty-search').addEventListener('input', renderDutyDbTab);
             document.getElementById('user-month-picker').addEventListener('change', renderUserPanel);
             document.getElementById('statement-month-picker').addEventListener('change', renderStatementTab);
 
-            // Duty Modal buttons
             document.getElementById('close-duty-modal').addEventListener('click', () => document.getElementById('duty-modal').classList.add('hidden'));
             document.getElementById('cancel-duty-btn').addEventListener('click', () => document.getElementById('duty-modal').classList.add('hidden'));
             document.getElementById('cal-prev-month').addEventListener('click', () => {
@@ -2512,7 +2369,7 @@
                     showToast('এই তারিখে সদস্য অনুপস্থিত, ডিউটি দেওয়া যাবে না!', 'error');
                     return;
                 }
-                showConfirmModal(`"${modalPerson.name}"-কে ${formatDateBn(selectedDutyDate)} তারিখে অফিস ডিউটিতে নিয়োজিত করতে চান?`, () => {
+                showConfirmModal(`"${modalPerson.name}"-কে ${formatDateBn(selectedDutyDate)} তারিখে অফিস ডিউটিতে নিয়োজিত করতে চান?`, async () => {
                     const newDuty = {
                         id: 'd_' + Date.now(), date: selectedDutyDate, brushNo: modalPerson.brushNo,
                         bp: modalPerson.bp || '', name: modalPerson.name, rank: modalPerson.rank,
@@ -2520,10 +2377,8 @@
                         auditBy: currentUser ? currentUser.id : 'Guest',
                         auditAt: getNowTimeStr()
                     };
+                    await callSecureApi({ action: 'addData', sheetName: 'Duties', record: newDuty });
                     duties.push(newDuty);
-                    saveData('od_duties', duties);
-                    addActivityLog('এড', `অফিস ডিউটি নির্ধারণ: ${modalPerson.name} (${selectedDutyDate})`, newDuty);
-                    callSecureApi({ action: 'addData', sheetName: 'Duties', record: newDuty });
                     document.getElementById('duty-modal').classList.add('hidden');
                     renderAll();
                     showToast('অফিস ডিউটি সফলভাবে নির্ধারিত হয়েছে');
@@ -2533,29 +2388,19 @@
             updateAuthUI();
             startSessionTimer();
 
-            if (!currentUser) {
-                deviceLogs.unshift({
-                    id: 'dev_v_' + Date.now(),
-                    userId: 'Guest (রোল: ভিউয়ার)',
-                    device: getDeviceName(),
-                    ip: currentIpAddress,
-                    location: currentLocation,
-                    locationUrl: currentLocationUrl,
-                    startTime: getNowTimeStr(),
-                    endTime: null
-                });
-                saveData('od_device_logs', deviceLogs);
-                addActivityLog('ভিউয়ার', 'লগইন ছাড়াই হোমপেইজ লোড করেছেন (রোল: ভিউয়ার)');
-            }
+            deviceLogs.unshift({
+                id: 'dev_v_' + Date.now(),
+                userId: 'Guest (রোল: ভিউয়ার)',
+                device: getDeviceName(),
+                ip: currentIpAddress,
+                location: currentLocation,
+                locationUrl: currentLocationUrl,
+                startTime: getNowTimeStr(),
+                endTime: null
+            });
 
-            const retryLocBtn = document.getElementById('retry-location-btn');
-            if (retryLocBtn) {
-                retryLocBtn.addEventListener('click', requestMandatoryLocation);
-            }
-            const fallbackLocBtn = document.getElementById('fallback-ip-location-btn');
-            if (fallbackLocBtn) {
-                fallbackLocBtn.addEventListener('click', useFallbackIpLocation);
-            }
+            document.getElementById('retry-location-btn')?.addEventListener('click', requestMandatoryLocation);
+            document.getElementById('fallback-ip-location-btn')?.addEventListener('click', useFallbackIpLocation);
 
             requestMandatoryLocation();
             fetchClientIP();
