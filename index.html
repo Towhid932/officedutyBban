@@ -488,7 +488,7 @@
 
     <script>
         // আপনার ডিপ্লয় করা Google Apps Script Web App URL এখানে বসান
-        const BACKEND_API_URL = "https://script.google.com/macros/s/AKfycbypwTdPIbmv4yHEXL3k36PTSpm0VcJktRbGKTeikxj9nbk9yvbbSOS7uQaafe6Sxy_w/exec";
+        const BACKEND_API_URL = "https://script.google.com/macros/s/AKfycbzzAjgqg4jqsYUmh36rXKh0Wfmzo7tjFD1CX19JdBtQvXrceKEB_wV121BJJ7fKpWaA/exec";
         const APPS_SCRIPT_EMAIL_URL = "https://script.google.com/macros/s/AKfycbzHsAlv3NsPZJunFnyzEqDIstD5Sbeqc3PF_oeDHvxKBhiwylY37Jp2yt4kL_5UF3AI9A/exec";
 
         // ফ্রন্টএন্ডে কোনো আইডি বা পাসওয়ার্ড রাখা হয়নি (সকল যাচাইকরণ ব্যাকএন্ডে হবে)
@@ -602,11 +602,51 @@
         const bnDigits = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
         const bnMonths = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
         function toBnNum(val) { return String(val ?? '').replace(/\d/g, d => bnDigits[d]); }
-        function formatDateEn(isoDate) { if (!isoDate) return '—'; const [y, m, d] = isoDate.split('-').map(Number); const enMonths = ['January','February','March','April','May','June','July','August','September','October','November','December']; return `${d} ${enMonths[m - 1]}, ${y}`; }
-        function formatDateBn(isoDate) { if (!isoDate) return '—'; const [y, m, d] = isoDate.split('-').map(Number); return `${toBnNum(d)} ${bnMonths[m - 1]}, ${toBnNum(y)}`; }
-        function addDaysISO(isoDate, days) { const d = new Date(isoDate + 'T00:00:00'); d.setDate(d.getDate() + days); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+
+        function normalizeDateParts(val) {
+            if (!val) return null;
+            const str = String(val).trim();
+            // DD/MM/YYYY বা DD/MM/YYYY HH:mm:ss
+            let m = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+            if (m) {
+                return { y: Number(m[3]), mo: Number(m[2]), d: Number(m[1]) };
+            }
+            // YYYY-MM-DD বা ISO
+            m = str.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+            if (m) {
+                return { y: Number(m[1]), mo: Number(m[2]), d: Number(m[3]) };
+            }
+            return null;
+        }
+
+        function formatDateEn(dateVal) {
+            const p = normalizeDateParts(dateVal);
+            if (!p) return '—';
+            return `${String(p.d).padStart(2, '0')}/${String(p.mo).padStart(2, '0')}/${p.y}`;
+        }
+        function formatDateBn(dateVal) {
+            const p = normalizeDateParts(dateVal);
+            if (!p) return '—';
+            return `${toBnNum(String(p.d).padStart(2, '0'))}/${toBnNum(String(p.mo).padStart(2, '0'))}/${toBnNum(p.y)}`;
+        }
+        function addDaysISO(isoDate, days) {
+            const p = normalizeDateParts(isoDate);
+            if (!p) return isoDate;
+            const d = new Date(p.y, p.mo - 1, p.d);
+            d.setDate(d.getDate() + days);
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
         function getTodayISO() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
-        function getNowTimeStr() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}`; }
+        function getNowTimeStr() {
+            const d = new Date();
+            const dd = String(d.getDate()).padStart(2, '0');
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const yyyy = d.getFullYear();
+            const hh = String(d.getHours()).padStart(2, '0');
+            const min = String(d.getMinutes()).padStart(2, '0');
+            const ss = String(d.getSeconds()).padStart(2, '0');
+            return `${dd}/${mm}/${yyyy} ${hh}:${min}:${ss}`;
+        }
 
         function getDeviceName() {
             const ua = navigator.userAgent;
@@ -925,7 +965,7 @@
 
         const todayISO = getTodayISO(), maxPresentISO = addDaysISO(todayISO, 2);
         let homeDayOffset = 0, modalPerson = null, selectedDutyDate = null, calYear = new Date().getFullYear(), calMonth = new Date().getMonth(), sessionTimerInterval = null;
-        function getLastDutyDate(brushNo) { const list = duties.filter(d => String(d.brushNo) === String(brushNo)).sort((a, b) => b.date.localeCompare(a.date)); return list.length ? list[0].date : null; }
+        function getLastDutyDate(brushNo) { const list = duties.filter(d => String(d.brushNo) === String(brushNo)).sort((a, b) => String(b.date).localeCompare(String(a.date))); return list.length ? list[0].date : null; }
         function getAbsenceForDate(brushNo, isoDate) { return absences.find(a => String(a.brushNo) === String(brushNo) && isoDate >= a.startDate && isoDate <= a.endDate) || null; }
         function getReasonBadgeHTML(reason) {
             let cls = 'bg-rose-100 text-rose-700 border-rose-200';
@@ -1016,13 +1056,13 @@
             document.getElementById('att-present-count').textContent = toBnNum(presentCount);
             document.getElementById('att-absent-count').textContent = toBnNum(absentCount);
             const recBody = document.getElementById('absence-records-body');
-            const sortedAbs = [...absences].sort((a, b) => b.startDate.localeCompare(a.startDate));
+            const sortedAbs = [...absences].sort((a, b) => String(b.startDate).localeCompare(String(a.startDate)));
             recBody.innerHTML = sortedAbs.length === 0 ? `<tr><td colspan="11" class="py-6 text-center text-slate-400">কোনো অনুপস্থিতির রেকর্ড নেই</td></tr>` : sortedAbs.map((a, idx) => { const p = personnel.find(x => String(x.brushNo) === String(a.brushNo)); return `<tr class="hover:bg-slate-50"><td class="py-3 px-4 text-center text-slate-500 font-semibold">${toBnNum(idx + 1)}</td><td class="py-3 px-4 font-bold text-slate-800">${toBnNum(a.brushNo)}</td><td class="py-3 px-4 font-mono text-xs text-slate-700">${a.bp || (p ? p.bp : '') || '—'}</td><td class="py-3 px-4 font-medium">${a.name}</td><td class="py-3 px-4 text-slate-600">${a.rank}</td><td class="py-3 px-4 text-slate-600">${a.branch || '—'}</td><td class="py-3 px-4 text-slate-600">${a.mobile || '—'}</td><td class="py-3 px-4">${formatDateBn(a.startDate)}</td><td class="py-3 px-4">${formatDateBn(a.endDate)}</td><td class="py-3 px-4">${getReasonBadgeHTML(a.reason)}</td><td class="py-3 px-4 text-right no-print"><button data-del-abs="${a.id}" class="del-abs-btn text-rose-600 hover:bg-rose-50 px-2.5 py-1 rounded-lg text-xs font-semibold">মুছুন</button></td></tr>`; }).join('');
             recBody.querySelectorAll('.del-abs-btn').forEach(btn => btn.addEventListener('click', () => { const id = btn.getAttribute('data-del-abs'), item = absences.find(a => a.id === id); if (!item) return; showConfirmModal(`"${item.name}"-এর অনুপস্থিতির রেকর্ডটি ডিলিট করতে চান?`, () => { addToRecycleBin('অনুপস্থিতি', `${item.name} (${item.brushNo}) - ${item.reason}`, item); addActivityLog('ডিলিট', `অনুপস্থিতি রেকর্ড মুছেছেন: ${item.name} (${item.brushNo})`, item); absences = absences.filter(a => a.id !== id); saveData('od_absences', absences); renderAll(); showToast('রেকর্ড রিসাইকেল বিনে পাঠানো হয়েছে'); }, 'হ্যাঁ, ডিলিট করুন', true); }));
         }
         function renderDutyDbTab() {
             const q = (document.getElementById('duty-search')?.value || '').toLowerCase().trim(), tbody = document.getElementById('dutydb-table-body'); if (!tbody) return;
-            const filtered = duties.filter(d => !q || String(d.brushNo).includes(q) || (d.bp || '').toLowerCase().includes(q) || d.name.toLowerCase().includes(q) || (d.branch || '').toLowerCase().includes(q)).sort((a, b) => b.date.localeCompare(a.date));
+            const filtered = duties.filter(d => !q || String(d.brushNo).includes(q) || (d.bp || '').toLowerCase().includes(q) || d.name.toLowerCase().includes(q) || (d.branch || '').toLowerCase().includes(q)).sort((a, b) => String(b.date).localeCompare(String(a.date)));
             tbody.innerHTML = filtered.length === 0 ? `<tr><td colspan="9" class="py-8 text-center text-slate-400">কোনো ডিউটি রেকর্ড পাওয়া যায়নি</td></tr>` : filtered.map((d, idx) => { const p = personnel.find(x => String(x.brushNo) === String(d.brushNo)); return `<tr class="hover:bg-slate-50"><td class="py-3 px-4 text-center text-slate-500 font-semibold">${toBnNum(idx + 1)}</td><td class="py-3 px-4 font-semibold text-teal-700">${formatDateBn(d.date)}</td><td class="py-3 px-4 font-bold text-slate-800">${toBnNum(d.brushNo)}</td><td class="py-3 px-4 font-mono text-xs text-slate-700">${d.bp || (p ? p.bp : '') || '—'}</td><td class="py-3 px-4 font-medium">${d.name}</td><td class="py-3 px-4 text-slate-600">${d.rank}</td><td class="py-3 px-4 text-slate-600">${d.branch || '—'}</td><td class="py-3 px-4 text-slate-600">${d.mobile || '—'}</td><td class="py-3 px-4 text-right no-print">${d.date < todayISO ? `<span class="inline-flex items-center gap-1 text-slate-400 text-xs font-semibold px-2.5 py-1 bg-slate-100 rounded-lg"><i data-lucide="lock" class="w-3 h-3"></i> লকড</span>` : `<button data-del-duty="${d.id}" class="del-duty-btn text-rose-600 hover:bg-rose-50 px-3 py-1 rounded-lg text-xs font-semibold border border-rose-200">মুছুন</button>`}</td></tr>`; }).join('');
             tbody.querySelectorAll('.del-duty-btn').forEach(btn => btn.addEventListener('click', () => { const id = btn.getAttribute('data-del-duty'), item = duties.find(d => d.id === id); if (!item) return; showConfirmModal(`"${item.name}" (${formatDateBn(item.date)})-এর ডিউটি রেকর্ডটি ডিলিট করতে চান?`, () => { addToRecycleBin('ডিউটি', `${item.name} (${item.brushNo}) - ${item.date}`, item); addActivityLog('ডিলিট', `ডিউটি রেকর্ড মুছেছেন: ${item.name} (${item.date})`, item); duties = duties.filter(d => d.id !== id); saveData('od_duties', duties); renderAll(); showToast('ডিউটি রেকর্ড রিসাইকেল বিনে পাঠানো হয়েছে'); }, 'হ্যাঁ, ডিলিট করুন', true); }));
         }
@@ -1107,19 +1147,19 @@
             if (p && card) { const abs = getAbsenceForDate(p.brushNo, todayISO); card.innerHTML = `<h2 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2"><i data-lucide="user" class="w-5 h-5 text-teal-600"></i> আমার তথ্য</h2><div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-4 text-sm"><div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><div class="text-xs text-slate-500">ব্রাশ নাম্বার</div><div class="font-bold mt-0.5">${toBnNum(p.brushNo)}</div></div><div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><div class="text-xs text-slate-500">বিপি</div><div class="font-bold font-mono mt-0.5">${p.bp || '—'}</div></div><div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><div class="text-xs text-slate-500">নাম</div><div class="font-bold mt-0.5">${p.name}</div></div><div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><div class="text-xs text-slate-500">পদবি</div><div class="font-bold mt-0.5">${p.rank}</div></div><div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><div class="text-xs text-slate-500">শাখা</div><div class="font-bold mt-0.5">${p.branch || '—'}</div></div><div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><div class="text-xs text-slate-500">মোবাইল নম্বর</div><div class="font-bold mt-0.5">${p.mobile || '—'}</div></div><div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><div class="text-xs text-slate-500">আজকের অবস্থা</div><div class="mt-0.5">${abs ? getReasonBadgeHTML(abs.reason) : '<span class="text-emerald-700 font-bold">হাজির</span>'}</div></div></div>`; }
             const ownAbsBody = document.getElementById('user-own-absence-body');
             if (ownAbsBody) {
-                const myAbs = absences.filter(a => String(a.brushNo) === String(currentUser.id)).sort((a, b) => b.startDate.localeCompare(a.startDate));
+                const myAbs = absences.filter(a => String(a.brushNo) === String(currentUser.id)).sort((a, b) => String(b.startDate).localeCompare(String(a.startDate)));
                 ownAbsBody.innerHTML = myAbs.length === 0
                     ? `<tr><td colspan="6" class="py-6 text-center text-slate-400">আপনার কোনো অনুপস্থিতির রেকর্ড নেই</td></tr>`
                     : myAbs.map((a, idx) => `<tr class="hover:bg-rose-50/30"><td class="py-3 px-4 text-center font-semibold text-slate-500">${toBnNum(idx + 1)}</td><td class="py-3 px-4 font-semibold text-slate-700">${formatDateBn(a.startDate)}</td><td class="py-3 px-4 font-semibold text-slate-700">${formatDateBn(a.endDate)}</td><td class="py-3 px-4">${getReasonBadgeHTML(a.reason)}</td><td class="py-3 px-4 font-bold text-slate-800">${toBnNum(a.brushNo)}</td><td class="py-3 px-4 text-slate-600">${a.branch || '—'}</td></tr>`).join('');
             }
             const ownDutyBody = document.getElementById('user-own-duty-body');
             if (ownDutyBody) {
-                const myDuties = duties.filter(d => String(d.brushNo) === String(currentUser.id)).sort((a, b) => b.date.localeCompare(a.date));
+                const myDuties = duties.filter(d => String(d.brushNo) === String(currentUser.id)).sort((a, b) => String(b.date).localeCompare(String(a.date)));
                 ownDutyBody.innerHTML = myDuties.length === 0
                     ? `<tr><td colspan="7" class="py-6 text-center text-slate-400">আপনার কোনো অফিস ডিউটির রেকর্ড পাওয়া যায়নি</td></tr>`
                     : myDuties.map((d, idx) => `<tr class="hover:bg-teal-50/40"><td class="py-3 px-4 text-center font-semibold text-slate-500">${toBnNum(idx + 1)}</td><td class="py-3 px-4 font-semibold text-teal-700">${formatDateBn(d.date)}</td><td class="py-3 px-4 font-bold text-slate-800">${toBnNum(d.brushNo)}</td><td class="py-3 px-4 font-mono text-xs text-slate-700">${d.bp || '—'}</td><td class="py-3 px-4 font-medium">${d.name}</td><td class="py-3 px-4 text-slate-600">${d.rank}</td><td class="py-3 px-4 text-slate-600">${d.branch || '—'}</td></tr>`).join('');
             }
-            const monthVal = document.getElementById('user-month-picker')?.value || todayISO.slice(0, 7), monthDuties = duties.filter(d => d.date.startsWith(monthVal)).sort((a, b) => a.date.localeCompare(b.date)), tbody = document.getElementById('user-monthly-duty-body');
+            const monthVal = document.getElementById('user-month-picker')?.value || todayISO.slice(0, 7), monthDuties = duties.filter(d => String(d.date).startsWith(monthVal)).sort((a, b) => String(a.date).localeCompare(String(b.date))), tbody = document.getElementById('user-monthly-duty-body');
             if (tbody) tbody.innerHTML = monthDuties.length === 0 ? `<tr><td colspan="8" class="py-8 text-center text-slate-400">এই মাসে কোনো ডিউটি পাওয়া যায়নি</td></tr>` : monthDuties.map((d, idx) => { const isMine = String(d.brushNo) === String(currentUser.id), pInfo = personnel.find(x => String(x.brushNo) === String(d.brushNo)); return `<tr class="${isMine ? 'bg-teal-50/70' : 'hover:bg-slate-50'}"><td class="py-3 px-4 text-center font-semibold text-slate-500">${toBnNum(idx + 1)}</td><td class="py-3 px-4 font-semibold text-teal-700">${formatDateBn(d.date)}</td><td class="py-3 px-4 font-bold text-slate-800">${toBnNum(d.brushNo)}</td><td class="py-3 px-4 font-mono text-xs text-slate-700">${d.bp || (pInfo ? pInfo.bp : '') || '—'}</td><td class="py-3 px-4 font-medium">${d.name} ${isMine ? '<span class="text-[10px] bg-teal-600 text-white px-1.5 py-0.5 rounded ml-1">আপনি</span>' : ''}</td><td class="py-3 px-4 text-slate-600">${d.rank}</td><td class="py-3 px-4 text-slate-600">${d.branch || '—'}</td><td class="py-3 px-4 text-slate-600">${d.mobile || '—'}</td></tr>`; }).join('');
             if (window.lucide) lucide.createIcons();
         }
